@@ -12,7 +12,7 @@ window.Q2 = {
     id: "middle",
     title: "G6+Q2 Booklet",
     subtitle: "Lessons 7–11: The Early Middle Ages & the Vikings",
-    lessons: ["l7", "l8", "l9", "l10", "l11"]
+    lessons: ["l7", "jp", "l8", "l9", "l10", "l11"]
   }, {
     id: "explore",
     title: "G6+Q2 Booklet",
@@ -405,7 +405,7 @@ window.Q2 = {
      LESSON 7: LARGE FORCES AT WORK (G6+Q2.pdf pages 2–4)
      ===================================================================== */
   l7: {
-    num: 7, title: "Large Forces at Work", fullTitle: "Lesson 7: Large Forces at Work", pages: "2–4", icon: "🌋", color: "#b45309",
+    num: 7, title: "Large Forces at Work", fullTitle: "Lesson 7: Large Forces at Work", pages: "2", icon: "🌋", color: "#b45309",
     infographic: [
       { type: "hero", icon: "🌋", title: "Lesson 7: Large Forces at Work",
         text: "As Germanic tribes migrated into western Europe, momentous events were happening in the world at large: dark ash clouds, poor harvests, a deadly plague and invaders." },
@@ -424,7 +424,43 @@ window.Q2 = {
           { icon: "🌋", title: "Modern scientists", text: "Believe the clouds came from two large volcanic eruptions elsewhere in the world." },
           { icon: "🏛️", title: "Some historians", text: "Think these distant volcanic eruptions played a role in the decline of Rome." },
           { icon: "🚶", title: "At the same time", text: "Germanic tribes were migrating into western Europe." }
-        ] },
+        ] }
+    ],
+
+    keywords: [
+      { term: "Germanic tribes", cat: "People", def: "Tribes that migrated into western Europe while momentous events were happening in the world at large." },
+      { term: "536 CE", cat: "Date", star: true, def: "The year dark ash clouds appeared in the area around the Mediterranean Sea." },
+      { term: "Ash clouds", cat: "Term", star: true, def: "Dark clouds that blocked sunlight and caused cooler climates." },
+      { term: "Volcanic eruptions", cat: "Term", star: true, def: "Modern scientists believe the ash clouds came from two large volcanic eruptions elsewhere in the world." },
+      { term: "Cooler climates", cat: "Concept", def: "Caused by the clouds blocking sunlight; they disrupted growing seasons." },
+      { term: "Poor harvests", cat: "Concept", def: "The result of disrupted growing seasons." },
+      { term: "Shortages of food", cat: "Concept", def: "Triggered large migrations of people seeking food." },
+      { term: "Migrations", cat: "Term", def: "Large movements of people seeking food." },
+      { term: "Decline of Rome", cat: "Concept", def: "Some historians think the distant volcanic eruptions played a role in it." }
+    ],
+
+    quiz: [
+      ["Ash Clouds of 536 CE", "Who was migrating into western Europe when these momentous events happened?", "Germanic tribes", ["Vikings", "Ottoman Turks", "Portuguese sailors"], "As Germanic tribes migrated into western Europe, momentous events were happening in the world at large."],
+      ["Ash Clouds of 536 CE", "In what year did dark ash clouds appear around the Mediterranean Sea?", "536 CE", ["568 CE", "814 CE", "982 CE"], "In 536 CE, dark ash clouds appeared in the area around the Mediterranean Sea."],
+      ["Ash Clouds of 536 CE", "Where did the dark ash clouds appear?", "In the area around the Mediterranean Sea", ["Only over Scandinavia", "Over the Caribbean Sea", "Only over China"], "The clouds appeared in the area around the Mediterranean Sea."],
+      ["Ash Clouds of 536 CE", "Where do modern scientists believe the ash clouds came from?", "Two large volcanic eruptions elsewhere in the world", ["A great fire in Constantinople", "Burning Viking ships", "Smoke from the plague"], "Modern scientists believe they came from two large volcanic eruptions elsewhere in the world."],
+      ["Ash Clouds of 536 CE", "What did the clouds block?", "Sunlight", ["Trade routes", "The Danube River", "The sea route to India"], "The clouds blocked sunlight and caused cooler climates."],
+      ["Ash Clouds of 536 CE", "What did the blocked sunlight cause?", "Cooler climates", ["Hotter summers", "Huge floods", "Bigger harvests"], "The clouds blocked sunlight and caused cooler climates."],
+      ["Ash Clouds of 536 CE", "The cooler climates disrupted growing seasons. What did this lead to?", "Poor harvests", ["Huge harvests", "Cheaper food", "More farmland"], "This disrupted growing seasons and led to poor harvests."],
+      ["Ash Clouds of 536 CE", "What triggered large migrations of people?", "Shortages of food", ["The discovery of gold", "Warmer weather", "New ships"], "Shortages of food triggered large migrations of people seeking food."],
+      ["Ash Clouds of 536 CE", "Some historians think the distant volcanic eruptions played a role in…", "The decline of Rome", ["The rise of Charlemagne", "The fall of Constantinople in 1453", "The discovery of Iceland"], "Some historians think these distant volcanic eruptions played a role in the decline of Rome."],
+      ["Ash Clouds of 536 CE", "Which order of events is correct?", "Ash clouds → less sunlight → cooler climates → poor harvests → migrations", ["Migrations → ash clouds → poor harvests → cooler climates", "Poor harvests → ash clouds → more sunlight → migrations", "Cooler climates → migrations → ash clouds → good harvests"], "Clouds blocked sunlight → cooler climates → disrupted growing seasons → poor harvests → food shortages → migrations."]
+    ]
+  },
+
+  /* =====================================================================
+     LESSON 7B: THE JUSTINIAN PLAGUE (moved out of Lesson 7, G6+Q2.pdf pages 3–4, + Schoology W3 HW/CW)
+     ===================================================================== */
+  jp: {
+    num: "7B", title: "The Justinian Plague", fullTitle: "Lesson 7B: The Justinian Plague", pages: "3–4", icon: "🦠", color: "#b91c1c",
+    infographic: [
+      { type: "hero", icon: "🦠", title: "Lesson 7B: The Justinian Plague",
+        text: "A deadly plague ravaged the Byzantine Empire during Emperor Justinian’s rule — how it spread, who it hit and how it weakened the empire." },
 
       { type: "section", title: "The Justinian Plague", icon: "🦠", page: "3", color: "#b91c1c",
         cards: [
@@ -469,15 +505,6 @@ window.Q2 = {
     ],
 
     keywords: [
-      { term: "Germanic tribes", cat: "People", def: "Tribes that migrated into western Europe while momentous events were happening in the world at large." },
-      { term: "536 CE", cat: "Date", star: true, def: "The year dark ash clouds appeared in the area around the Mediterranean Sea." },
-      { term: "Ash clouds", cat: "Term", star: true, def: "Dark clouds that blocked sunlight and caused cooler climates." },
-      { term: "Volcanic eruptions", cat: "Term", star: true, def: "Modern scientists believe the ash clouds came from two large volcanic eruptions elsewhere in the world." },
-      { term: "Cooler climates", cat: "Concept", def: "Caused by the clouds blocking sunlight; they disrupted growing seasons." },
-      { term: "Poor harvests", cat: "Concept", def: "The result of disrupted growing seasons." },
-      { term: "Shortages of food", cat: "Concept", def: "Triggered large migrations of people seeking food." },
-      { term: "Migrations", cat: "Term", def: "Large movements of people seeking food." },
-      { term: "Decline of Rome", cat: "Concept", def: "Some historians think the distant volcanic eruptions played a role in it." },
       { term: "Justinian Plague", cat: "Term", star: true, def: "The plague that ravaged the Byzantine Empire, named after the emperor." },
       { term: "Justinian", cat: "Person", star: true, def: "The Byzantine emperor. He caught the plague but managed to survive." },
       { term: "Justinian I (r. 527–565 CE)", cat: "Person", def: "A powerful Byzantine ruler who tried to make the empire stronger, larger, and more organized." },
@@ -496,16 +523,6 @@ window.Q2 = {
     ],
 
     quiz: [
-      ["Ash Clouds of 536 CE", "Who was migrating into western Europe when these momentous events happened?", "Germanic tribes", ["Vikings", "Ottoman Turks", "Portuguese sailors"], "As Germanic tribes migrated into western Europe, momentous events were happening in the world at large."],
-      ["Ash Clouds of 536 CE", "In what year did dark ash clouds appear around the Mediterranean Sea?", "536 CE", ["568 CE", "814 CE", "982 CE"], "In 536 CE, dark ash clouds appeared in the area around the Mediterranean Sea."],
-      ["Ash Clouds of 536 CE", "Where did the dark ash clouds appear?", "In the area around the Mediterranean Sea", ["Only over Scandinavia", "Over the Caribbean Sea", "Only over China"], "The clouds appeared in the area around the Mediterranean Sea."],
-      ["Ash Clouds of 536 CE", "Where do modern scientists believe the ash clouds came from?", "Two large volcanic eruptions elsewhere in the world", ["A great fire in Constantinople", "Burning Viking ships", "Smoke from the plague"], "Modern scientists believe they came from two large volcanic eruptions elsewhere in the world."],
-      ["Ash Clouds of 536 CE", "What did the clouds block?", "Sunlight", ["Trade routes", "The Danube River", "The sea route to India"], "The clouds blocked sunlight and caused cooler climates."],
-      ["Ash Clouds of 536 CE", "What did the blocked sunlight cause?", "Cooler climates", ["Hotter summers", "Huge floods", "Bigger harvests"], "The clouds blocked sunlight and caused cooler climates."],
-      ["Ash Clouds of 536 CE", "The cooler climates disrupted growing seasons. What did this lead to?", "Poor harvests", ["Huge harvests", "Cheaper food", "More farmland"], "This disrupted growing seasons and led to poor harvests."],
-      ["Ash Clouds of 536 CE", "What triggered large migrations of people?", "Shortages of food", ["The discovery of gold", "Warmer weather", "New ships"], "Shortages of food triggered large migrations of people seeking food."],
-      ["Ash Clouds of 536 CE", "Some historians think the distant volcanic eruptions played a role in…", "The decline of Rome", ["The rise of Charlemagne", "The fall of Constantinople in 1453", "The discovery of Iceland"], "Some historians think these distant volcanic eruptions played a role in the decline of Rome."],
-      ["Ash Clouds of 536 CE", "Which order of events is correct?", "Ash clouds → less sunlight → cooler climates → poor harvests → migrations", ["Migrations → ash clouds → poor harvests → cooler climates", "Poor harvests → ash clouds → more sunlight → migrations", "Cooler climates → migrations → ash clouds → good harvests"], "Clouds blocked sunlight → cooler climates → disrupted growing seasons → poor harvests → food shortages → migrations."],
       ["The Justinian Plague", "What was the plague that ravaged the Byzantine Empire called?", "The Justinian Plague", ["The Lombard Plague", "The Roman Plague", "The Viking Plague"], "The plague came to be called the “Justinian Plague” after the emperor."],
       ["The Justinian Plague", "Why was it called the Justinian Plague?", "It was named after the emperor", ["It started in a town called Justinian", "A doctor named Justinian found it", "It was named after a river"], "It came to be called the “Justinian Plague” after the emperor."],
       ["The Justinian Plague", "What happened to Emperor Justinian?", "He caught the disease, yet he survived", ["He never caught the disease", "He died of the disease", "He escaped to northern Europe"], "Justinian himself caught the disease, yet he managed to survive. Others were not as fortunate."],

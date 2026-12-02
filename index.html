@@ -808,7 +808,7 @@ function overall() {
 /* Quarter 2 lesson counted from its most recent completed quiz attempt */
 function q2stats(id) {
   const n = QD.lessons[id].quiz.length, st = q2L(id), done = st.last != null;
-  const ans = done ? n : 0, ok = done ? (st.lastOk ?? Math.round(st.last / 100 * n)) : 0;
+  const ans = done ? n : 0, ok = done ? Math.min(n, st.lastOk ?? Math.round(st.last / 100 * n)) : 0;   // min: a lesson can lose questions when content moves
   return {total: n, ans, ok, bad: ans - ok, rem: n - ans, acc: ans ? Math.round(ok / ans * 100) : 0, pct: done ? 100 : 0, done};
 }
 
@@ -1195,6 +1195,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 let QZ = null;   // the quiz attempt on screen; its saved form is S.q2[id].run
 /* option order as indices into [answer, ...distractors]: shuffled, except True/False stays True then False */
 const optOrder = q => { const src = [q[2], ...q[3]], idx = src.map((x, i) => i); return src.length === 2 ? idx.sort((x, y) => (src[y] === "True") - (src[x] === "True")) : shuffle(idx); };
+/* indices of the questions still wrong; saved by question text so they survive questions being added, moved or reordered */
+const wrongKs = id => (q2L(id).wrong || []).map(t => QD.lessons[id].quiz.findIndex(q => q[1] === t)).filter(k => k >= 0);
 /* ks: question indices for a retake of only the wrong ones; omitted = the full quiz */
 function startQuiz(id, ks) {
   q2L(id).run = {i: 0, el: 0, res: [], retake: !!ks, qs: shuffle((ks || QD.lessons[id].quiz.map((q, k) => k)).map(k => ({k, o: optOrder(QD.lessons[id].quiz[k])})))};
@@ -1246,13 +1248,14 @@ function Q2Lesson(app) {
 
 function renderQuiz(id) {
   const L = QD.lessons[id], st = q2L(id), box = $("#qz");
+  const wk = wrongKs(id);
   if (!QZ) {
     box.innerHTML = `<section class="card center qz-start rise"><div class="qz-big">📝</div><h2>Comprehensive Quiz · Lesson ${L.num}</h2>
       <p class="mute">${L.quiz.length} questions covering every fact in the lesson. Questions and answers are shuffled each time. You get feedback after every answer.</p>
       ${st.best != null ? `<p>Best score: <b style="color:${accColor(st.best)}">${st.best}%</b> · Last: ${st.last}% · Attempts: ${st.attempts}</p>` : ""}
-      <div class="actions" style="justify-content:center">${st.wrong?.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${st.wrong.length} incorrect question${st.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ${st.wrong?.length ? "btn-g" : "btn-p"}" id="qzgo">▶ Start ${st.wrong?.length ? "full " : ""}quiz</button></div></section>`;
+      <div class="actions" style="justify-content:center">${wk.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wk.length} incorrect question${wk.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ${wk.length ? "btn-g" : "btn-p"}" id="qzgo">▶ Start ${wk.length ? "full " : ""}quiz</button></div></section>`;
     $("#qzgo").onclick = () => { startQuiz(id); renderQuiz(id); };
-    if (st.wrong?.length) $("#qzwrong").onclick = () => { startQuiz(id, st.wrong); renderQuiz(id); };
+    if (wk.length) $("#qzwrong").onclick = () => { startQuiz(id, wk); renderQuiz(id); };
     return;
   }
   const n = QZ.qs.length;
@@ -1293,7 +1296,7 @@ function quizResults(id) {
   if (!QZ.saved) {
     // a retake of the wrong questions only updates which ones are still wrong; the lesson score comes from full attempts
     if (!QZ.retake) { st.last = pct; st.lastOk = ok; st.best = Math.max(st.best ?? 0, pct); st.attempts++; G.quizDone(id, pct, n, QZ.t0); }
-    st.wrong = wrong.map(r => r.q.k); QZ.saved = true; delete st.run; save();
+    st.wrong = wrong.map(r => r.q.q); QZ.saved = true; delete st.run; save();
   }
   const topics = [...new Set(L.quiz.map(q => q[0]))].map(t => { const r = QZ.results.filter(x => x.q.topic === t); const c = r.filter(x => x.ok).length; return {t, c, n: r.length, p: Math.round(c / r.length * 100)}; }).filter(x => x.n);
   const msg = pct >= 90 ? "Outstanding! You know this lesson in detail. 🌟" : pct >= 75 ? "Great work! Review the few you missed. 👏" : pct >= 50 ? "Good effort — revisit the infographic and keywords, then try again. 💪" : "Keep going! Study the infographic and keywords, then retake the quiz. 📘";
@@ -1308,7 +1311,7 @@ function quizResults(id) {
     ${wrong.length ? `<section class="card" style="margin-top:16px"><h2>Review your incorrect answers (${wrong.length})</h2>${wrong.map(r => `<div class="rev bad card rd" data-read style="margin-top:10px">${ttsBtn({mini: true, label: "Read this question and explanation aloud"})}<div class="chip type">${esc(r.q.topic)}</div><div class="qtext" dir="auto">${esc(r.q.q)}</div><div class="kv"><b>Your answer:</b> ${esc(r.choice)}</div><div class="kv"><b>Correct answer:</b> <span style="color:var(--ok);font-weight:700">${esc(r.q.a)}</span></div><div class="kv mute">${esc(r.q.e)}</div></div>`).join("")}</section>` : ""}`;
   if (pct >= 50) setTimeout(() => celebrate($("#qz .ring")), 300);
   $("#qzagain").onclick = () => { startQuiz(id); renderQuiz(id); };
-  if (wrong.length) $("#qzwrong").onclick = () => { startQuiz(id, st.wrong); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
+  if (wrong.length) $("#qzwrong").onclick = () => { startQuiz(id, wrongKs(id)); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
   $("#qz").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => go("q2", {l: id, sec: b.dataset.sec}));
   animateIn($("#qz"));
 }
