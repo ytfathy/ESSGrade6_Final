@@ -1192,16 +1192,18 @@ function igBlock(b, i) {
 /* quiz engine */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let QZ = null;   // the quiz attempt on screen; its saved form is S.q2[id].run
+/* option order as indices into [answer, ...distractors]: shuffled, except True/False stays True then False */
+const optOrder = q => { const src = [q[2], ...q[3]], idx = src.map((x, i) => i); return src.length === 2 ? idx.sort((x, y) => (src[y] === "True") - (src[x] === "True")) : shuffle(idx); };
 /* ks: question indices for a retake of only the wrong ones; omitted = the full quiz */
 function startQuiz(id, ks) {
-  q2L(id).run = {i: 0, el: 0, res: [], retake: !!ks, qs: shuffle((ks || QD.lessons[id].quiz.map((q, k) => k)).map(k => ({k, o: shuffle([0, 1, 2, 3])})))};
+  q2L(id).run = {i: 0, el: 0, res: [], retake: !!ks, qs: shuffle((ks || QD.lessons[id].quiz.map((q, k) => k)).map(k => ({k, o: optOrder(QD.lessons[id].quiz[k])})))};
   save(); QZ = loadRun(id);
 }
 /* rebuilds an unfinished attempt: same question order, same option order, same answers */
 function loadRun(id) {
   const L = QD.lessons[id], st = q2L(id), run = st.run;
   if (!run) return null;
-  const good = Array.isArray(run.qs) && Array.isArray(run.res) && (run.retake ? run.qs.length > 0 && run.qs.length <= L.quiz.length : run.qs.length === L.quiz.length) && run.res.length <= run.qs.length && run.qs.every(x => x && L.quiz[x.k] && Array.isArray(x.o) && x.o.length === 4);
+  const good = Array.isArray(run.qs) && Array.isArray(run.res) && (run.retake ? run.qs.length > 0 && run.qs.length <= L.quiz.length : run.qs.length === L.quiz.length) && run.res.length <= run.qs.length && run.qs.every(x => x && L.quiz[x.k] && Array.isArray(x.o) && x.o.length === 1 + L.quiz[x.k][3].length);
   if (!good) { delete st.run; save(); return null; }
   const qs = run.qs.map(({k, o}) => { const q = L.quiz[k], src = [q[2], ...q[3]]; return {k, topic: q[0], q: q[1], a: q[2], opts: o.map(x => src[x]), e: q[4]}; });
   const results = run.res.map((r, n) => ({ok: qs[n].opts[r.j] === qs[n].a, q: qs[n], choice: qs[n].opts[r.j]}));
@@ -1245,7 +1247,7 @@ function renderQuiz(id) {
   const L = QD.lessons[id], st = q2L(id), box = $("#qz");
   if (!QZ) {
     box.innerHTML = `<section class="card center qz-start rise"><div class="qz-big">📝</div><h2>Comprehensive Quiz · Lesson ${L.num}</h2>
-      <p class="mute">${L.quiz.length} multiple-choice questions covering every fact in the lesson. Questions and answers are shuffled each time. You get feedback after every answer.</p>
+      <p class="mute">${L.quiz.length} questions covering every fact in the lesson. Questions and answers are shuffled each time. You get feedback after every answer.</p>
       ${st.best != null ? `<p>Best score: <b style="color:${accColor(st.best)}">${st.best}%</b> · Last: ${st.last}% · Attempts: ${st.attempts}</p>` : ""}
       <div class="actions" style="justify-content:center">${st.wrong?.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${st.wrong.length} incorrect question${st.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ${st.wrong?.length ? "btn-g" : "btn-p"}" id="qzgo">▶ Start ${st.wrong?.length ? "full " : ""}quiz</button></div></section>`;
     $("#qzgo").onclick = () => { startQuiz(id); renderQuiz(id); };
