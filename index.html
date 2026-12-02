@@ -238,6 +238,7 @@ header.top .logo-slot img{animation:bob 4s ease-in-out infinite}
 .ig-fig:hover img{transform:scale(1.03)}
 .ig-fig figcaption{font-size:12px;color:var(--mute);padding:6px 10px}
 .ig-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ig-cards.one{grid-template-columns:1fr}
 .ig-card{display:flex;gap:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#fff,var(--qcl));border:1px solid var(--line);transition:transform .25s}
 .ig-card:hover{transform:translateY(-3px) rotate(-.4deg)}
 .ig-card-ic{font-size:26px;line-height:1}
@@ -1171,7 +1172,7 @@ function igBlock(b, i) {
     case "hero": return `<section class="ig ig-hero" ${c}><div class="ig-hero-ic">${b.icon}</div><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></div></section>`;
     case "timeline": return `<section class="ig" ${c}>${head(b)}<div class="tl">${b.events.map((e, k) => `<div class="tl-item" style="--k:${k}"><div class="tl-date">${esc(e.date)}</div><div class="tl-dot"></div><div class="tl-body"><b>${esc(e.title)}</b><p>${esc(e.text)}</p></div></div>`).join("")}</div></section>`;
     case "versus": return `<section class="ig" ${c}>${head(b)}<div class="vs"><div class="vs-side a"><div class="vs-ic">${b.left.icon}</div><h4>${esc(b.left.name)}</h4>${ul(b.left.points)}</div><div class="vs-mid">VS</div><div class="vs-side b"><div class="vs-ic">${b.right.icon}</div><h4>${esc(b.right.name)}</h4>${ul(b.right.points)}</div></div></section>`;
-    case "section": case "cards": return `<section class="ig" ${c}>${head(b)}<div class="ig-grid ${b.image ? "with-fig" : ""}">${fig(b.image, b.imageCaption)}<div class="ig-cards">${b.cards.map(k => `<div class="ig-card"><div class="ig-card-ic">${k.icon}</div><div><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div></div>`).join("")}</div></div></section>`;
+    case "section": case "cards": return `<section class="ig" ${c}>${head(b)}<div class="ig-grid ${b.image ? "with-fig" : ""}">${fig(b.image, b.imageCaption)}<div class="ig-cards${b.wide ? " one" : ""}">${b.cards.map(k => `<div class="ig-card"><div class="ig-card-ic">${k.icon}</div><div><b>${esc(k.title)}</b><p>${esc(k.text)}</p></div></div>`).join("")}</div></div></section>`;
     case "flow": return `<section class="ig" ${c}>${head(b)}<div class="flow">${b.steps.map((s, k) => `${k ? '<div class="flow-arrow">➜</div>' : ""}<div class="flow-step"><div class="flow-ic">${s.icon}</div><b>${esc(s.label)}</b><small>${esc(s.sub)}</small></div>`).join("")}</div></section>`;
     case "split": return `<section class="ig" ${c}>${head(b)}<div class="ig-grid with-fig">${fig(b.image, b.imageCaption)}<div><p class="ig-lead">${esc(b.text)}</p>${b.highlight ? `<div class="swap"><div><small>${esc(b.highlight.fromLabel)}</small><b>${esc(b.highlight.from)}</b></div><span>➜</span><div><small>${esc(b.highlight.toLabel)}</small><b>${esc(b.highlight.to)}</b></div></div>` : ""}${b.steps ? `<ol class="steps">${b.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</div></div></section>`;
     case "reasons": return `<section class="ig" ${c}>${head(b)}<div class="ig-grid ${b.image ? "with-fig" : ""}">${fig(b.image, "")}<div class="hub"><div class="hub-center">${esc(b.center)}</div><div class="hub-items">${b.items.map(x => `<div class="hub-item"><span>${x.icon}</span><p>${esc(x.text)}</p></div>`).join("")}</div></div></div></section>`;

@@ -455,6 +455,16 @@ window.Q2 = {
           { icon: "🌲", title: "Not everywhere", text: "The plague that devastated the Byzantine Empire did not penetrate northern Europe or the countryside." },
           { icon: "⚓", title: "Why?", text: "Some believe this was because the rats that carried it kept close to ports and ships." },
           { icon: "📅", title: "Western Europe", text: "Western Europe would not experience this kind of plague until the 1300s CE." }
+        ] },
+
+      /* Schoology "W3 CW L7: The Justinian Plague" short-answer questions, with the answers that scored 5/5 */
+      { type: "section", title: "W3 CW: Short Answer Questions", icon: "✍️", color: "#0f766e", wide: true,
+        cards: [
+          { icon: "👑", title: "Explain: Who was Emperor Justinian I, and what were his main goals for the Byzantine Empire?", text: "Emperor Justinian I (r. 527–565 CE) was a powerful Byzantine ruler who tried to make the empire stronger, larger, and more organized." },
+          { icon: "📋", title: "Explain: Describe three major effects of the Justinian Plague on the Byzantine Empire.", text: "It killed a large number of people (millions across the empire). It weakened the Byzantine Empire. It disrupted trade and daily life. It made it harder for Justinian to achieve his other goals." },
+          { icon: "🐀", title: "Describe: How did the Justinian Plague spread, and what role did rats, fleas, and trade routes play?", text: "It is believed to be caused by bacteria carried by fleas on rats. It spread quickly through busy trade routes and crowded cities, especially Constantinople." },
+          { icon: "🦠", title: "Identify: What was the Justinian Plague, and when did it affect the Byzantine Empire?", text: "A major outbreak of a deadly disease (a type of plague) that hit the Byzantine Empire during Emperor Justinian’s rule (541–542 CE)." },
+          { icon: "🔍", title: "Analyze: How did the Justinian Plague weaken the Byzantine Empire and make it harder for Emperor Justinian to achieve his goals?", text: "It killed a large number of people (millions across the empire), weakened the Byzantine Empire, and disrupted trade and daily life." }
         ] }
     ],
 
@@ -470,6 +480,12 @@ window.Q2 = {
       { term: "Decline of Rome", cat: "Concept", def: "Some historians think the distant volcanic eruptions played a role in it." },
       { term: "Justinian Plague", cat: "Term", star: true, def: "The plague that ravaged the Byzantine Empire, named after the emperor." },
       { term: "Justinian", cat: "Person", star: true, def: "The Byzantine emperor. He caught the plague but managed to survive." },
+      { term: "Justinian I (r. 527–565 CE)", cat: "Person", def: "A powerful Byzantine ruler who tried to make the empire stronger, larger, and more organized." },
+      { term: "541–542 CE", cat: "Date", star: true, def: "When the Justinian Plague hit the Byzantine Empire, during Emperor Justinian’s rule." },
+      { term: "Plague", cat: "Term", def: "A deadly disease. The Justinian Plague was a major outbreak of it." },
+      { term: "Bacteria", cat: "Term", def: "The Justinian Plague is believed to be caused by bacteria carried by fleas on rats." },
+      { term: "Fleas", cat: "Term", def: "Tiny insects on rats that carried the plague bacteria." },
+      { term: "Trade routes", cat: "Term", def: "The plague spread quickly through busy trade routes and crowded cities, especially Constantinople." },
       { term: "Constantinople", cat: "Place", def: "Historians estimate that around 5000 people a day died there from the plague." },
       { term: "Byzantine Empire", cat: "Place", star: true, def: "The empire that was ravaged and weakened by the plague (shown on the 550 CE map)." },
       { term: "Lombards", cat: "People", star: true, def: "Invaders who overran a Byzantine stronghold in northern Italy in 568 CE and eventually pushed the empire out of northern Italy." },
