@@ -239,6 +239,13 @@ header.top .logo-slot img{animation:bob 4s ease-in-out infinite}
 .ig-fig figcaption{font-size:12px;color:var(--mute);padding:6px 10px}
 .ig-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .ig-cards.one{grid-template-columns:1fr}
+.ex-ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.ex-ls label{display:flex;gap:9px;align-items:center;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
+.ex-ls label:has(input:checked){border-color:var(--qc);background:var(--qcl)}
+.ex-ls input{width:18px;height:18px;accent-color:var(--qc);flex:0 0 auto}
+.ex-f{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:6px}
+.ex-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;flex:1 1 180px}
+.ex-f input{font:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;min-width:0}
 .ig-card{display:flex;gap:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#fff,var(--qcl));border:1px solid var(--line);transition:transform .25s}
 .ig-card:hover{transform:translateY(-3px) rotate(-.4deg)}
 .ig-card-ic{font-size:26px;line-height:1}
@@ -888,13 +895,13 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.datas
 function render() {
   document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === view.name || (view.name !== "report" && view.name !== "audit" && view.name !== "profile" && b.dataset.go === "home")));
   const app = $("#app");
-  TTS.stop(); G.leave();
-  S.last = {...view, showIdx: undefined, y: 0};                    // remembered so the site reopens here
+  TTS.stop(); G.leave(); syncExams();
+  S.last = {...view, showIdx: undefined, rep: undefined, y: 0};                    // remembered so the site reopens here
   if (view.name === "quiz") S.ll = {k: 1, id: view.id}; else if (view.name === "q2") S.ll = {k: 2, l: view.l, sec: view.sec || "info"};
   app.classList.remove("page-in"); void app.offsetWidth; app.classList.add("page-in");
-  const qn = view.name === "home" ? (view.quarter || 1) : view.name === "q2" ? 2 : 1;
+  const qn = view.name === "home" ? (view.quarter || 1) : ["q2", "exams", "exam"].includes(view.name) ? 2 : 1;
   document.body.dataset.q = qn;
-  ({home: Home, quiz: Quiz, done: Done, review: Review, report: Report, audit: Audit, q2: Q2Lesson, profile: G.profile})[view.name](app);
+  ({home: Home, quiz: Quiz, done: Done, review: Review, report: Report, audit: Audit, q2: Q2Lesson, exams: Exams, exam: Exam, profile: G.profile})[view.name](app);
   mountLogos();
   animateIn(app);
   G.evaluate();
@@ -1137,7 +1144,8 @@ function q2Dashboard() {
   let h = `<section class="card q2-overview rise"><div><div class="small mute">Quarter 2 · ${esc(QD.source)}</div><h2>Lessons & Progress</h2>
     <p class="mute" style="margin:6px 0 0">Each lesson has an <b>Infographic</b> explanation, <b>Keywords</b> and a <b>Comprehensive Quiz</b>.</p></div>
     <div class="q2-steps">${q2Order.map(id => { const L = QD.lessons[id], st = q2L(id); return `<div class="q2-step ${st.last != null ? "ok" : ""}" title="${esc(L.fullTitle)}"><span>${st.last != null ? "✓" : L.num}</span></div>`; }).join('<i></i>')}</div>
-    <div class="small"><b>${done}</b> of ${q2Order.length} lessons completed</div></section>`;
+    <div class="small"><b>${done}</b> of ${q2Order.length} lessons completed</div>
+    <button class="btn btn-p" data-exams>🧪 Custom exams${Object.keys(S.exams || {}).length ? ` (${Object.keys(S.exams).length})` : ""}</button></section>`;
   QD.chapters.forEach(ch => {
     h += `<section class="unit"><h3>${esc(ch.title)} · ${esc(ch.subtitle)}</h3><div class="grid g2">`;
     ch.lessons.forEach(id => {
@@ -1159,6 +1167,66 @@ function q2Dashboard() {
 }
 function bindQ2Dashboard(app) {
   app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("q2", {l: b.dataset.open, sec: b.dataset.sec}));
+  app.querySelector("[data-exams]").onclick = () => go("exams");
+}
+
+/* ---------- CUSTOM EXAMS: questions picked from chosen Quarter 2 lessons; each exam runs on the quiz engine as a lesson of its own ---------- */
+/* An exam saves its questions by lesson + question text, so it survives lesson content being edited or reordered. */
+function syncExams() {
+  Object.keys(QD.lessons).forEach(id => { if (QD.lessons[id].exam && !(S.exams || {})[id]) delete QD.lessons[id]; });
+  Object.values(S.exams || {}).forEach(e => {
+    const quiz = e.qs.map(([l, t]) => { const L = QD.lessons[l], k = L ? L.quiz.findIndex(q => q[1] === t) : -1; if (k < 0) return null;
+      const q = L.quiz[k]; return [`Lesson ${L.num}: ${L.title}`, q[1], q[2], q[3], q[4], l + ":" + k]; }).filter(Boolean);
+    QD.lessons[e.id] = {exam: true, num: "Exam", title: e.title, fullTitle: e.title, quiz, infographic: [], keywords: []};
+  });
+}
+function Exams(app) {
+  const list = Object.values(S.exams || {}).sort((a, b) => b.t - a.t);
+  app.innerHTML = `<section class="card rise"><div class="small mute">Quarter 2 · Custom exams</div><h2>🧪 Make an exam</h2>
+      <p class="mute" style="margin:4px 0 0">Choose the lessons. Questions are picked at random from them, and the exam is saved on this device with its report.</p>
+      <div class="ex-ls">${q2Order.map(id => { const L = QD.lessons[id]; return `<label><input type="checkbox" value="${id}"><span><b>Lesson ${L.num}</b> · ${esc(L.title)} <span class="small mute">(${L.quiz.length})</span></span></label>`; }).join("")}</div>
+      <div class="ex-f"><label>Exam name<input id="exT" maxlength="80" placeholder="e.g. Midterm revision"></label>
+        <label>Number of questions<input id="exN" type="number" min="1" inputmode="numeric"></label>
+        <button class="btn btn-p" id="exGo" disabled>Create exam</button></div>
+      <p class="small mute" id="exInfo" style="margin:8px 0 0">Choose at least one lesson.</p></section>
+    <section class="unit"><h3>Saved exams (${list.length})</h3>${list.length ? `<div class="grid g2">${list.map(e => { const st = q2L(e.id), L = QD.lessons[e.id], wk = wrongKs(e.id).length;
+      return `<article class="card lesson q2card"><div class="small mute">${L.quiz.length} questions · ${e.lessons.map(l => QD.lessons[l] ? "Lesson " + QD.lessons[l].num : "").filter(Boolean).join(", ")} · ${new Date(e.t).toLocaleDateString()}</div>
+        <h4>🧪 ${esc(e.title)}</h4>
+        ${st.best != null ? `<div class="bar"><i class="c" style="width:${st.best}%"></i></div><div class="small mute">Best: <b style="color:${accColor(st.best)}">${st.best}%</b> · Last: ${st.last}% · Attempts: ${st.attempts}${wk ? ` · <b style="color:var(--bad)">${wk} still wrong</b>` : ""}</div>` : `<div class="small mute">Not taken yet${st.run ? " · in progress" : ""}</div>`}
+        <div class="q2go"><button class="pill" data-ex="${e.id}">${st.run ? "▶ Continue" : "📝 Open exam"}</button>${st.report ? `<button class="pill" data-rep="${e.id}">📊 Report</button>` : ""}<button class="pill" data-del="${e.id}">🗑 Delete</button></div></article>`; }).join("")}</div>` : `<p class="mute">No exams yet.</p>`}</section>`;
+  const boxes = [...app.querySelectorAll(".ex-ls input")], n = $("#exN"), info = $("#exInfo"), goBtn = $("#exGo");
+  const pool = () => boxes.filter(b => b.checked).flatMap(b => QD.lessons[b.value].quiz.map(q => [b.value, q[1]]));
+  const upd = () => { const p = pool().length; n.max = p; if (p && (!+n.value || +n.value > p || !n.dataset.touched)) n.value = p;
+    info.textContent = p ? `${p} questions available in the chosen lessons.` : "Choose at least one lesson."; goBtn.disabled = !p; };
+  boxes.forEach(b => b.onchange = upd); n.oninput = () => { n.dataset.touched = 1; };
+  goBtn.onclick = () => {
+    const p = pool(), k = Math.max(1, Math.min(p.length, Math.round(+n.value) || p.length)), ls = boxes.filter(b => b.checked).map(b => b.value);
+    const id = "ex" + Date.now().toString(36), title = $("#exT").value.trim() || "Exam: Lessons " + ls.map(l => QD.lessons[l].num).join(", ");
+    (S.exams ||= {})[id] = {id, title, t: Date.now(), lessons: ls, qs: shuffle(p).slice(0, k)};
+    save(); go("exam", {id});
+  };
+  app.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => go("exam", {id: b.dataset.ex}));
+  app.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => go("exam", {id: b.dataset.rep, rep: true}));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => confirmBox("Delete this exam?", "The exam and its results will be removed from this device.", () => {
+    const id = b.dataset.del; delete S.exams[id]; delete q2S()[id]; if (QZ && QZ.id === id) QZ = null; save(); go("exams"); }));
+}
+function Exam(app) {
+  const id = view.id, e = (S.exams || {})[id]; if (!e) return go("exams");
+  app.innerHTML = `<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><div class="small mute">Quarter 2 · Custom exam · ${e.lessons.map(l => QD.lessons[l] ? "Lesson " + QD.lessons[l].num : "").filter(Boolean).join(", ")}</div><h2 style="margin:2px 0 0">🧪 ${esc(e.title)}</h2></div>
+    <button class="btn btn-g" id="exBack">← All exams</button></div><div id="qz" style="margin-top:16px"></div>`;
+  $("#exBack").onclick = () => go("exams");
+  if (view.rep && q2L(id).report) { view.rep = false; return openReport(id); }
+  if (!QZ || QZ.id !== id || QZ.saved) QZ = loadRun(id);
+  renderQuiz(id);
+}
+/* rebuilds the saved report of the last full attempt and shows it on the results screen */
+function openReport(id) {
+  const L = QD.lessons[id], rp = q2L(id).report, qs = [], results = [];
+  rp.res.forEach(([t, choice]) => { const k = L.quiz.findIndex(q => q[1] === t); if (k < 0) return; const q = L.quiz[k], Q = {k, topic: q[0], q: q[1], a: q[2], opts: [], e: q[4]};
+    qs.push(Q); results.push({ok: choice === q[2], q: Q, choice}); });
+  if (!qs.length) { QZ = null; return renderQuiz(id); }
+  QZ = {id, saved: true, report: rp.t, qs, results, i: qs.length, t0: rp.t};
+  quizResults(id);
 }
 
 /* infographic renderer */
@@ -1208,7 +1276,7 @@ function loadRun(id) {
   if (!run) return null;
   const good = Array.isArray(run.qs) && Array.isArray(run.res) && (run.retake ? run.qs.length > 0 && run.qs.length <= L.quiz.length : run.qs.length === L.quiz.length) && run.res.length <= run.qs.length && run.qs.every(x => x && L.quiz[x.k] && Array.isArray(x.o) && x.o.length === 1 + L.quiz[x.k][3].length);
   if (!good) { delete st.run; save(); return null; }
-  const qs = run.qs.map(({k, o}) => { const q = L.quiz[k], src = [q[2], ...q[3]]; return {k, topic: q[0], q: q[1], a: q[2], opts: o.map(x => src[x]), e: q[4]}; });
+  const qs = run.qs.map(({k, o}) => { const q = L.quiz[k], src = [q[2], ...q[3]]; return {k, topic: q[0], q: q[1], a: q[2], opts: o.map(x => src[x]), e: q[4], src: q[5]}; });
   const results = run.res.map((r, n) => ({ok: qs[n].opts[r.j] === qs[n].a, q: qs[n], choice: qs[n].opts[r.j]}));
   return {id, retake: !!run.retake, t0: Date.now() - (+run.el || 0), i: results.length, picked: null, results, qs};
 }
@@ -1250,11 +1318,12 @@ function renderQuiz(id) {
   const L = QD.lessons[id], st = q2L(id), box = $("#qz");
   const wk = wrongKs(id);
   if (!QZ) {
-    box.innerHTML = `<section class="card center qz-start rise"><div class="qz-big">📝</div><h2>Comprehensive Quiz · Lesson ${L.num}</h2>
-      <p class="mute">${L.quiz.length} questions covering every fact in the lesson. Questions and answers are shuffled each time. You get feedback after every answer.</p>
+    box.innerHTML = `<section class="card center qz-start rise"><div class="qz-big">📝</div><h2>${L.exam ? `Exam · ${L.quiz.length} questions` : `Comprehensive Quiz · Lesson ${L.num}`}</h2>
+      <p class="mute">${L.exam ? "Questions from the lessons you chose." : `${L.quiz.length} questions covering every fact in the lesson.`} Questions and answers are shuffled each time. You get feedback after every answer.</p>
       ${st.best != null ? `<p>Best score: <b style="color:${accColor(st.best)}">${st.best}%</b> · Last: ${st.last}% · Attempts: ${st.attempts}</p>` : ""}
-      <div class="actions" style="justify-content:center">${wk.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wk.length} incorrect question${wk.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ${wk.length ? "btn-g" : "btn-p"}" id="qzgo">▶ Start ${wk.length ? "full " : ""}quiz</button></div></section>`;
+      <div class="actions" style="justify-content:center">${wk.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wk.length} incorrect question${wk.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ${wk.length ? "btn-g" : "btn-p"}" id="qzgo">▶ Start ${wk.length ? "full " : ""}${L.exam ? "exam" : "quiz"}</button>${st.report ? `<button class="btn btn-g" id="qzrep">📊 Last report</button>` : ""}</div></section>`;
     $("#qzgo").onclick = () => { startQuiz(id); renderQuiz(id); };
+    if (st.report) $("#qzrep").onclick = () => openReport(id);
     if (wk.length) $("#qzwrong").onclick = () => { startQuiz(id, wk); renderQuiz(id); };
     return;
   }
@@ -1262,7 +1331,7 @@ function renderQuiz(id) {
   if (QZ.i >= n) return quizResults(id);
   const Q = QZ.qs[QZ.i], ok = QZ.results.filter(r => r.ok).length, ans = QZ.results.length, pct = Math.round(ans / n * 100);
   box.innerHTML = `<div class="qlayout"><section class="card" id="qcard">
-      <div class="qnum">Question ${QZ.i + 1} of ${n}</div><div class="chips"><span class="chip type">${esc(Q.topic)}</span><span class="chip">Lesson ${L.num}</span>${QZ.retake ? `<span class="chip">↻ Retake: incorrect only</span>` : ""}${ttsBtn({for: "#qread", label: "Read the question and the answer choices aloud"})}</div>
+      <div class="qnum">Question ${QZ.i + 1} of ${n}</div><div class="chips"><span class="chip type">${esc(Q.topic)}</span>${L.exam ? "" : `<span class="chip">Lesson ${L.num}</span>`}${QZ.retake ? `<span class="chip">↻ Retake: incorrect only</span>` : ""}${ttsBtn({for: "#qread", label: "Read the question and the answer choices aloud"})}</div>
       <div id="qread"><div class="qtext" dir="auto">${esc(Q.q)}</div>
       <div class="opts">${Q.opts.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span dir="auto">${esc(o)}</span></button>`).join("")}</div></div>
       <div id="fb"></div>
@@ -1283,7 +1352,7 @@ function renderQuiz(id) {
       ${good ? "" : `<p>You chose <b>${esc(choice)}</b>, but the correct answer is <b>${esc(Q.a)}</b>.</p>`}
       <h5>Explanation (from the textbook)</h5><p>${esc(Q.e)}</p></div>`;
     if (good) celebrate($("#fb"));
-    G.cheer($("#fb .fb"), good, G.answer("q2:" + id + ":" + Q.k, good));
+    G.cheer($("#fb .fb"), good, G.answer("q2:" + (Q.src || id + ":" + Q.k), good));
     $("#lock").textContent = ""; const nx = $("#next"); nx.hidden = false; nx.focus({preventScroll: true});
     nx.onclick = () => { QZ.i++; if (st.run) { st.run.i = QZ.i; save(); } renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
     $("#fb").scrollIntoView({behavior: "smooth", block: "nearest"});
@@ -1296,22 +1365,24 @@ function quizResults(id) {
   if (!QZ.saved) {
     // a retake of the wrong questions only updates which ones are still wrong; the lesson score comes from full attempts
     if (!QZ.retake) { st.last = pct; st.lastOk = ok; st.best = Math.max(st.best ?? 0, pct); st.attempts++; G.quizDone(id, pct, n, QZ.t0); }
+    if (!QZ.retake) st.report = {t: Date.now(), res: QZ.results.map(r => [r.q.q, r.choice])};   // the report of the last full attempt, reopened from the start screen
     st.wrong = wrong.map(r => r.q.q); QZ.saved = true; delete st.run; save();
   }
+  const wl = QZ.report ? wrongKs(id).length : wrong.length;   // an old report offers a retake of what is wrong NOW
   const topics = [...new Set(L.quiz.map(q => q[0]))].map(t => { const r = QZ.results.filter(x => x.q.topic === t); const c = r.filter(x => x.ok).length; return {t, c, n: r.length, p: Math.round(c / r.length * 100)}; }).filter(x => x.n);
   const msg = pct >= 90 ? "Outstanding! You know this lesson in detail. 🌟" : pct >= 75 ? "Great work! Review the few you missed. 👏" : pct >= 50 ? "Good effort — revisit the infographic and keywords, then try again. 💪" : "Keep going! Study the infographic and keywords, then retake the quiz. 📘";
   $("#qz").innerHTML = `<section class="card center">
-      <div class="small mute">Lesson ${L.num} · ${QZ.retake ? "Retake of incorrect questions" : "Quiz results"}</div><h2 style="margin:4px 0 10px">${esc(L.title)}</h2>
+      <div class="small mute">${L.exam ? "Exam" : `Lesson ${L.num}`} · ${QZ.retake ? "Retake of incorrect questions" : QZ.report ? `Report · ${new Date(QZ.report).toLocaleString()}` : "Quiz results"}</div><h2 style="margin:4px 0 10px">${esc(L.title)}</h2>
       <div>${ring(pct, 150, accColor(pct), "Score")}</div>
       <p style="font-size:18px;font-weight:600">${QZ.retake && !wrong.length ? "All fixed! Every question you missed is now correct. 🌟" : msg}</p>
-      ${wrong.length ? `<p class="fb bad" style="max-width:560px;margin:10px auto">You still have <b>${wrong.length}</b> incorrect question${wrong.length > 1 ? "s" : ""}. Retake only ${wrong.length > 1 ? "those" : "that one"} to fix ${wrong.length > 1 ? "them" : "it"}.</p>` : ""}
+      ${wl ? `<p class="fb bad" style="max-width:560px;margin:10px auto">You still have <b>${wl}</b> incorrect question${wl > 1 ? "s" : ""}. Retake only ${wl > 1 ? "those" : "that one"} to fix ${wl > 1 ? "them" : "it"}.</p>` : ""}
       <div class="grid g3" style="max-width:560px;margin:14px auto"><div class="stat"><div class="v">${n}</div><div class="l">Questions</div></div><div class="stat ok"><div class="v">${ok}</div><div class="l">Correct</div></div><div class="stat bad"><div class="v">${n - ok}</div><div class="l">Incorrect</div></div></div>
-      <div class="actions" style="justify-content:center">${wrong.length ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wrong.length} incorrect</button>` : ""}<button class="btn ${wrong.length ? "btn-g" : "btn-p"}" id="qzagain">↻ Retake full quiz</button><button class="btn btn-g" data-sec="info">🖼️ Infographic</button><button class="btn btn-g" data-sec="keys">🔑 Keywords</button></div></section>
-    <section class="card" style="margin-top:16px"><h2>Performance by topic</h2><div class="lbars">${topics.map(x => `<div class="r"><span>${esc(x.t)}</span><div class="bar"><i class="c" style="width:${x.p}%"></i><i class="w" style="width:${100 - x.p}%"></i></div><b style="text-align:right;color:${accColor(x.p)}">${x.c}/${x.n}</b></div>`).join("")}</div></section>
+      <div class="actions" style="justify-content:center">${wl ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wl} incorrect</button>` : ""}<button class="btn ${wl ? "btn-g" : "btn-p"}" id="qzagain">↻ Retake full ${L.exam ? "exam" : "quiz"}</button>${L.exam ? "" : `<button class="btn btn-g" data-sec="info">🖼️ Infographic</button><button class="btn btn-g" data-sec="keys">🔑 Keywords</button>`}</div></section>
+    <section class="card" style="margin-top:16px"><h2>Performance by ${L.exam ? "lesson" : "topic"}</h2><div class="lbars">${topics.map(x => `<div class="r"><span>${esc(x.t)}</span><div class="bar"><i class="c" style="width:${x.p}%"></i><i class="w" style="width:${100 - x.p}%"></i></div><b style="text-align:right;color:${accColor(x.p)}">${x.c}/${x.n}</b></div>`).join("")}</div></section>
     ${wrong.length ? `<section class="card" style="margin-top:16px"><h2>Review your incorrect answers (${wrong.length})</h2>${wrong.map(r => `<div class="rev bad card rd" data-read style="margin-top:10px">${ttsBtn({mini: true, label: "Read this question and explanation aloud"})}<div class="chip type">${esc(r.q.topic)}</div><div class="qtext" dir="auto">${esc(r.q.q)}</div><div class="kv"><b>Your answer:</b> ${esc(r.choice)}</div><div class="kv"><b>Correct answer:</b> <span style="color:var(--ok);font-weight:700">${esc(r.q.a)}</span></div><div class="kv mute">${esc(r.q.e)}</div></div>`).join("")}</section>` : ""}`;
   if (pct >= 50) setTimeout(() => celebrate($("#qz .ring")), 300);
   $("#qzagain").onclick = () => { startQuiz(id); renderQuiz(id); };
-  if (wrong.length) $("#qzwrong").onclick = () => { startQuiz(id, wrongKs(id)); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
+  if (wl) $("#qzwrong").onclick = () => { startQuiz(id, wrongKs(id)); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
   $("#qz").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => go("q2", {l: id, sec: b.dataset.sec}));
   animateIn($("#qz"));
 }
@@ -1557,7 +1628,7 @@ const G = (() => {
 /* ---------- RESUME: reopen where the student stopped ---------- */
 function restoreView() {
   const v = S.last; if (!v || typeof v !== "object") return 0;
-  const ok = ["home", "report", "audit", "profile"].includes(v.name) || (["quiz", "done", "review"].includes(v.name) && QS[v.id]) || (v.name === "q2" && QD.lessons[v.l] && [undefined, "info", "keys", "quiz"].includes(v.sec));
+  const ok = ["home", "report", "audit", "profile", "exams"].includes(v.name) || (v.name === "exam" && S.exams && S.exams[v.id]) || (["quiz", "done", "review"].includes(v.name) && QS[v.id]) || (v.name === "q2" && QD.lessons[v.l] && [undefined, "info", "keys", "quiz"].includes(v.sec));
   if (!ok) return 0;
   const {y, ...rest} = v; view = {...rest, showIdx: null};
   return +y || 0;
