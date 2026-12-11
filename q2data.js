@@ -500,7 +500,31 @@ window.Q2 = {
           { icon: "📋", title: "Explain: Describe three major effects of the Justinian Plague on the Byzantine Empire.", text: "It killed a large number of people (millions across the empire). It weakened the Byzantine Empire. It disrupted trade and daily life. It made it harder for Justinian to achieve his other goals." },
           { icon: "🐀", title: "Describe: How did the Justinian Plague spread, and what role did rats, fleas, and trade routes play?", text: "It is believed to be caused by bacteria carried by fleas on rats. It spread quickly through busy trade routes and crowded cities, especially Constantinople." },
           { icon: "🦠", title: "Identify: What was the Justinian Plague, and when did it affect the Byzantine Empire?", text: "A major outbreak of a deadly disease (a type of plague) that hit the Byzantine Empire during Emperor Justinian’s rule (541–542 CE)." },
-          { icon: "🔍", title: "Analyze: How did the Justinian Plague weaken the Byzantine Empire and make it harder for Emperor Justinian to achieve his goals?", text: "It killed a large number of people (millions across the empire), weakened the Byzantine Empire, and disrupted trade and daily life." }
+          { icon: "🔍", title: "Analyze: How did the Justinian Plague weaken the Byzantine Empire and make it harder for Emperor Justinian to achieve his goals?", text: "It killed a large number of people (millions across the empire), weakened the Byzantine Empire, and disrupted trade and daily life. Model answer: As a result, the Byzantine Empire became weaker, making it more difficult for Justinian to strengthen, expand, and organize his empire." }
+        ] },
+
+      /* "The Justinian Plague: A Deadly Disease in the Byzantine Empire" poster: only the parts not already above */
+      { type: "section", title: "Poster: Key Facts", icon: "✅", color: "#6b21a8", image: "q2img/justinian_poster.webp", imageCaption: "The Justinian Plague: A Deadly Disease in the Byzantine Empire (poster)",
+        cards: [
+          { icon: "🏷️", title: "Name", text: "Justinian Plague" },
+          { icon: "📅", title: "When", text: "541–542 CE" },
+          { icon: "📍", title: "Where", text: "Byzantine Empire (especially Constantinople)" },
+          { icon: "🦠", title: "Cause", text: "A deadly disease (plague)" },
+          { icon: "📉", title: "Result", text: "Many deaths and a weaker empire" },
+          { icon: "💡", title: "Why is it important?", text: "The Justinian Plague shows how diseases can change the course of history by weakening even a powerful empire like Byzantium." }
+        ] },
+
+      /* "Justinian's Plague" Grade 6 mind map organizer, filled in from this lesson */
+      { type: "reasons", title: "Mind Map: Justinian’s Plague", icon: "🧠", color: "#0f766e",
+        center: "Justinian’s Plague (Byzantine Empire)",
+        items: [
+          { icon: "📅", text: "WHEN? 541–542 CE, during Emperor Justinian’s rule (527–565 CE)." },
+          { icon: "📍", text: "WHERE? The Byzantine Empire, especially Constantinople. It did not reach northern Europe or the countryside." },
+          { icon: "🐀", text: "CAUSE & SPREAD: Bacteria carried by fleas on rats; spread through busy trade routes and crowded cities." },
+          { icon: "🤒", text: "SYMPTOMS: It was deadly: around 5000 people a day died in Constantinople. Justinian caught it but survived." },
+          { icon: "👥", text: "EFFECTS: Killed millions across the empire and disrupted trade and daily life." },
+          { icon: "👑", text: "JUSTINIAN: The empire was weakened, so it was harder for him to make it stronger, larger, and more organized." },
+          { icon: "🏆", text: "CHALLENGE: The plague changed the Byzantine Empire by making it weaker: it lost northern Italy to the Lombards and could not stop Muslim armies in North Africa and West Asia." }
         ] }
     ],
 
@@ -550,7 +574,18 @@ window.Q2 = {
       ["W3 HW: The Justinian Plague", "The disease spread quickly and caused great suffering.", "True", ["False"], "True — the plague ravaged the Byzantine Empire; around 5000 people a day died in Constantinople."],
       ["W3 HW: The Justinian Plague", "The Justinian Plague began in Western Europe.", "False", ["True"], "False — it ravaged the Byzantine Empire. Western Europe would not experience this kind of plague until the 1300s CE."],
       ["W3 HW: The Justinian Plague", "Emperor Justinian survived the plague.", "True", ["False"], "True — Justinian caught the disease, yet he managed to survive."],
-      ["W3 HW: The Justinian Plague", "Historians believe that almost everyone who caught the plague survived.", "False", ["True"], "False — Justinian survived, but others were not as fortunate: around 5000 people a day died in Constantinople."]
+      ["W3 HW: The Justinian Plague", "Historians believe that almost everyone who caught the plague survived.", "False", ["True"], "False — Justinian survived, but others were not as fortunate: around 5000 people a day died in Constantinople."],
+      /* From the "Justinian Plague" poster and model answers */
+      ["Poster: The Justinian Plague", "When did the Justinian Plague hit the Byzantine Empire?", "541–542 CE", ["536 CE", "568 CE", "814 CE"], "A major outbreak of a deadly disease that hit the Byzantine Empire during Emperor Justinian’s rule (541–542 CE)."],
+      ["Poster: The Justinian Plague", "When did Emperor Justinian I rule?", "527–565 CE", ["768–814 CE", "541–542 CE", "476–527 CE"], "Emperor Justinian I (r. 527–565 CE) was a powerful Byzantine ruler."],
+      ["Poster: The Justinian Plague", "What did Justinian I want to make the Byzantine Empire?", "Stronger, larger, and more organized", ["Smaller and weaker", "A Viking kingdom", "A Frankish kingdom"], "He was a powerful ruler who wanted to make the empire stronger, larger, and more organized."],
+      ["Poster: The Justinian Plague", "What is the Justinian Plague believed to be caused by?", "Bacteria carried by fleas on rats", ["Dark ash clouds", "Bad water in the Nile", "Volcanic eruptions"], "It is believed to be caused by bacteria carried by fleas on rats."],
+      ["Poster: The Justinian Plague", "How did the plague spread so quickly?", "Through busy trade routes and crowded cities", ["Only through the countryside", "Through northern European forests", "Through letters from the emperor"], "It spread quickly through busy trade routes and crowded cities, especially Constantinople."],
+      ["Poster: The Justinian Plague", "Which city was hit especially hard by the plague?", "Constantinople", ["Rome", "Aachen", "Córdoba"], "Where: the Byzantine Empire, especially Constantinople."],
+      ["Poster: The Justinian Plague", "About how many people did the plague kill across the Byzantine Empire?", "Millions", ["About 100", "About 1,000", "Nobody"], "It killed a large number of people (millions across the empire)."],
+      ["Poster: The Justinian Plague", "Besides killing people, what else did the plague disrupt?", "Trade and daily life", ["The Viking raids", "The Carolingian Renaissance", "The ash clouds"], "It disrupted trade and daily life."],
+      ["Poster: The Justinian Plague", "How did the plague affect Justinian’s goals?", "It made them harder to achieve", ["It made them easier to achieve", "It had no effect", "It helped him conquer new lands"], "It made it harder for Justinian to achieve his other goals: to strengthen, expand, and organize his empire."],
+      ["Poster: The Justinian Plague", "Why is the Justinian Plague important?", "It shows how diseases can change the course of history", ["It was the first plague in Western Europe", "It made the Byzantine Empire stronger", "It ended the Roman Republic"], "It shows how diseases can change the course of history by weakening even a powerful empire like Byzantium."]
     ]
   },
 
@@ -644,6 +679,24 @@ window.Q2 = {
         ],
         def: { term: "Feudalism", text: "The system in which land is exchanged for loyalty and protection. Feudalism in Europe lasted for the next 400 years." } },
 
+      /* "Feudalism & Charlemagne" poster */
+      { type: "flow", title: "Poster: The Feudal System (top to bottom)", icon: "🔺", color: "#7c3aed",
+        steps: [
+          { icon: "👑", label: "King / Emperor", sub: "Owned the kingdom and gave land to nobles" },
+          { icon: "🧔", label: "Nobles / Lords", sub: "Received land and promised loyalty and support" },
+          { icon: "🛡️", label: "Knights", sub: "Fought in wars and protected the land" },
+          { icon: "🧑‍🌾", label: "Peasants", sub: "Worked on the land and grew food (crops)" }
+        ] },
+
+      { type: "section", title: "Poster: How Was Feudalism Connected to Charlemagne?", icon: "🏰", color: "#7c3aed", image: "q2img/feudal_poster.webp", imageCaption: "Feudalism & Charlemagne (poster)",
+        cards: [
+          { icon: "🤝", title: "What was feudalism?", text: "A system in medieval Europe where people exchanged land, protection, and services." },
+          { icon: "🗺️", title: "A huge empire", text: "Charlemagne ruled a huge empire and gave large areas of land to nobles." },
+          { icon: "🏛️", title: "Govern", text: "Nobles helped him govern different areas." },
+          { icon: "⚔️", title: "Soldiers", text: "They also provided soldiers for his army. This helped Charlemagne control and protect his empire." },
+          { icon: "🔑", title: "Key takeaway", text: "Feudalism was a system in which kings gave land to nobles in exchange for loyalty, soldiers, and protection. Charlemagne used powerful local leaders to help govern and defend his large empire." }
+        ] },
+
       { type: "section", title: "The Imperial Coronation of 800 CE", icon: "⛪", page: "2 (study guide)", color: "#b45309",
         cards: [
           { icon: "🎄", title: "Christmas Day, 800 CE", text: "In St. Peter’s Basilica in Rome, the Pope crowned Charlemagne Emperor of the Romans." },
@@ -659,6 +712,16 @@ window.Q2 = {
           { icon: "🎭", title: "Strong European culture", text: "His mix of Roman law, Christian religion, and Germanic customs formed the core cultural identity of Western Europe." },
           { icon: "✝️", title: "Strengthened Christianity", text: "Christian institutions became the unifying framework for European society, ethics, and government." },
           { icon: "🏰", title: "Long-term influence", text: "His empire laid the foundations for modern European nations, particularly France and Germany." }
+        ] },
+
+      /* "Charlemagne: The King Who United Europe" poster: only the parts not already above */
+      { type: "section", title: "Poster: Charlemagne, The King Who United Europe", icon: "👑", color: "#1d4ed8", image: "q2img/charlemagne_poster.webp", imageCaption: "Charlemagne: The King Who United Europe (poster)",
+        cards: [
+          { icon: "🤴", title: "Who was he?", text: "A powerful Frankish king (ruled 768–814 CE) who expanded and united much of Western Europe." },
+          { icon: "⭐", title: "Known for", text: "His strong leadership, reforms, and support for learning." },
+          { icon: "⛪", title: "His coronation (800 CE)", text: "Crowned “Emperor of the Romans” by the Pope in Rome. This made him the most powerful ruler in Western Europe." },
+          { icon: "📜", title: "Reforms", text: "Introduced new laws and a more organized government." },
+          { icon: "🏅", title: "His legacy", text: "United much of Europe under one rule, strengthened the Church and worked closely with the Pope, promoted education, culture, and learning. He is remembered as one of the most important rulers of the Middle Ages." }
         ] },
 
       { type: "cards", title: "Classwork Keynote Guide (W1 CW L8)", icon: "🖥️", page: "2 (study guide)",
@@ -716,7 +779,12 @@ window.Q2 = {
       { term: "Manuscripts", cat: "Term", def: "Ancient Greek, Roman, and Christian writings copied and protected by monasteries." },
       { term: "Royal envoys", cat: "Person", def: "Officials Charlemagne appointed to inspect local provinces and enforce justice." },
       { term: "Father of Europe", cat: "Term", star: true, def: "Charlemagne’s nickname, because he brought fractured tribes and territories under one imperial crown." },
-      { term: "France and Germany", cat: "Place", def: "Modern European nations whose foundations were laid by Charlemagne’s empire." }
+      { term: "France and Germany", cat: "Place", def: "Modern European nations whose foundations were laid by Charlemagne’s empire." },
+      { term: "768–814 CE", cat: "Date", def: "The years Charlemagne ruled as a powerful Frankish king." },
+      { term: "Feudal system", cat: "Term", star: true, def: "A pyramid: King / Emperor at the top, then Nobles / Lords, then Knights, and Peasants at the bottom." },
+      { term: "Lords", cat: "People", def: "Another name for nobles in the feudal system: they received land and promised loyalty and support." },
+      { term: "Knights", cat: "People", star: true, def: "In the feudal system, they fought in wars and protected the land." },
+      { term: "Services", cat: "Term", def: "In feudalism, people exchanged land, protection, and services." }
     ],
 
     quiz: [
@@ -763,7 +831,22 @@ window.Q2 = {
       ["Study Guide: Carolingian Renaissance", "What did monasteries do to preserve knowledge?", "Copied and protected ancient Greek, Roman, and Christian manuscripts", ["Burned old books", "Sold books to the Vikings", "Stopped all writing"], "Monasteries copied, cataloged, and protected ancient Greek, Roman, and Christian manuscripts."],
       ["Study Guide: Four Pillars", "Which pillar includes appointing royal envoys to inspect provinces and enforce justice?", "Law & Governance", ["Territorial Unification", "Religious Alliance & Spread", "Educational Renaissance"], "Law & Governance: he reformed legal codes and appointed royal envoys to inspect local provinces and enforce justice."],
       ["Study Guide: Legacy", "What nickname did Charlemagne earn for uniting Western Europe?", "Father of Europe", ["King of the Seas", "The Navigator", "The Great Explorer"], "He brought fractured tribes and territories under one imperial crown, earning him the name “Father of Europe”."],
-      ["Study Guide: Legacy", "Charlemagne’s empire laid the foundations for which modern nations in particular?", "France and Germany", ["Spain and Portugal", "Norway and Sweden", "Italy and Greece"], "His empire laid the foundations for modern European nations, particularly France and Germany."]
+      ["Study Guide: Legacy", "Charlemagne’s empire laid the foundations for which modern nations in particular?", "France and Germany", ["Spain and Portugal", "Norway and Sweden", "Italy and Greece"], "His empire laid the foundations for modern European nations, particularly France and Germany."],
+      /* From the "Charlemagne: The King Who United Europe" poster */
+      ["Poster: Charlemagne", "During which years did Charlemagne rule?", "768–814 CE", ["527–565 CE", "541–542 CE", "800–900 CE"], "Charlemagne was a powerful Frankish king (ruled 768–814 CE)."],
+      ["Poster: Charlemagne", "Charlemagne is known for his strong leadership, reforms, and…", "Support for learning", ["Voyages to America", "Viking raids", "Building ships"], "He is known for his strong leadership, reforms, and support for learning."],
+      ["Poster: Charlemagne", "What did Charlemagne’s coronation in 800 CE make him?", "The most powerful ruler in Western Europe", ["A Viking chief", "The ruler of the Byzantine Empire", "The Pope"], "Being crowned “Emperor of the Romans” by the Pope made him the most powerful ruler in Western Europe."],
+      ["Poster: Charlemagne", "Charlemagne introduced new laws and a more ______ government.", "organized", ["divided", "Viking", "secret"], "He introduced new laws and a more organized government."],
+      ["Poster: Charlemagne", "How is Charlemagne remembered?", "As one of the most important rulers of the Middle Ages", ["As the first Viking explorer", "As the ruler who caught the plague", "As the founder of the Roman Republic"], "He is remembered as one of the most important rulers of the Middle Ages."],
+      /* From the "Feudalism & Charlemagne" poster */
+      ["Poster: Feudalism", "In medieval Europe’s feudal system, people exchanged…", "Land, protection, and services", ["Ships, spices, and silk", "Books and schools only", "Gold coins only"], "Feudalism: a system in medieval Europe where people exchanged land, protection, and services."],
+      ["Poster: Feudalism", "Who was at the top of the feudal system?", "The King / Emperor", ["The peasants", "The knights", "The nobles"], "The King / Emperor owned the kingdom and gave land to nobles."],
+      ["Poster: Feudalism", "In the feudal system, who received land and promised loyalty and support?", "Nobles / Lords", ["Peasants", "Knights", "The King"], "Nobles / Lords received land and promised loyalty and support."],
+      ["Poster: Feudalism", "In the feudal system, who fought in wars and protected the land?", "Knights", ["Peasants", "The King", "Scholars"], "Knights fought in wars and protected the land."],
+      ["Poster: Feudalism", "In the feudal system, who worked on the land and grew food?", "Peasants", ["Knights", "Nobles", "The Emperor"], "Peasants were at the bottom: they worked on the land and grew food (crops)."],
+      ["Poster: Feudalism", "Besides helping him govern different areas, what did nobles provide for Charlemagne’s army?", "Soldiers", ["Ships", "Spices", "Books"], "Nobles helped him govern different areas. They also provided soldiers for his army."],
+      ["Poster: Feudalism", "Kings gave land to nobles in exchange for…", "Loyalty, soldiers, and protection", ["Silk and spices", "Nothing at all", "Ships and maps"], "Feudalism was a system in which kings gave land to nobles in exchange for loyalty, soldiers, and protection."],
+      ["Poster: Feudalism", "How did feudalism help Charlemagne?", "Powerful local leaders helped him govern and defend his large empire", ["It ended all wars in Europe", "It gave him a fleet of ships", "It made him the Pope"], "Charlemagne used powerful local leaders to help govern and defend his large empire."]
     ]
   },
 
@@ -835,6 +918,38 @@ window.Q2 = {
           { icon: "👑", title: "Nobles", text: "The descendants of important ancestors in the Viking community." },
           { icon: "🧑‍🌾", title: "Common people", text: "Farmers and craftspeople." },
           { icon: "⛓️", title: "Enslaved persons", text: "Captured in battles or raids. They were allowed to sell the crafts they produced and buy their freedom." }
+        ] },
+
+      /* "New Waves of Invaders: Vikings and the Changing World of Europe" poster: everything else on it is already above */
+      { type: "section", title: "Poster: From Raiding to Trading — Viking Trade Goods", icon: "⚖️", color: "#0369a1", image: "q2img/invaders_poster.webp", imageCaption: "New Waves of Invaders: Vikings and the Changing World of Europe (poster)",
+        cards: [
+          { icon: "📦", title: "Goods on the trade routes", text: "Furs, amber, glass, iron, honey, wax, silver, salt, gems, cloth, weapons, jewellery, fruit, spices, and silk." }
+        ] },
+
+      /* Vikings vocabulary homework worksheet: "Important words for the Vikings" */
+      { type: "section", title: "Important Words for the Vikings", icon: "📖", color: "#7c3aed",
+        cards: [
+          { icon: "🚪", title: "Invaded", text: "Entering a place forcefully." },
+          { icon: "⚡", title: "Raided", text: "A quick, surprise attack." },
+          { icon: "🪙", title: "Trade", text: "The buying and selling of goods." },
+          { icon: "🕊️", title: "Treaty", text: "A peace agreement." },
+          { icon: "⛪", title: "Monastery", text: "A religious building where monks live and worship." },
+          { icon: "⛵", title: "Longships", text: "Long, narrow ships designed for speed." }
+        ] },
+
+      { type: "section", title: "Vocabulary Homework: Written Response (model answers)", icon: "✍️", color: "#0f766e", wide: true,
+        cards: [
+          { icon: "⚔️", title: "17. Explain the difference between the words invaded and raided.", text: "Invaded means entering a place forcefully, often to take it over. Raided means a quick, surprise attack: the raiders strike fast and then leave." },
+          { icon: "🪙", title: "18. Explain what trade means. Include the words “buying” and “selling” in your answer.", text: "Trade is the buying and selling of goods. Once the Vikings built permanent settlements, buying and selling goods became their main economic activity." },
+          { icon: "🕊️", title: "19. What is a treaty? Write one sentence explaining what it is used for.", text: "A treaty is a peace agreement. It is used when two sides want to stop fighting and establish peace." },
+          { icon: "⛪", title: "20. Describe a monastery and longships. Include one correct detail about each.", text: "A monastery is a religious building where monks live and worship. Longships were long, narrow ships designed for speed, which helped the Vikings reach coasts and sail inland along rivers." }
+        ] },
+
+      /* Schoology short answer/essay questions (minimum 5 sentences), with the answers that scored 50/50 */
+      { type: "section", title: "Short Answer/Essay Questions (5 sentences)", icon: "📝", color: "#b91c1c", wide: true,
+        cards: [
+          { icon: "⚔️", title: "(In minimum 5 sentences) Who were the Vikings?", text: "Vikings were fierce warriors who invaded other places for items or food. They used long, narrow ships to travel. Some Vikings settled in different places. Some people worked as woodcarvers, fishermen, and farmers. There is a building called a monastery where monks worship and live." },
+          { icon: "👥", title: "(Minimum 5 sentences) Where were the Vikings from, and what was Viking society like?", text: "The Vikings came from the North, from Scandinavia (present-day Denmark, Norway and Sweden). Some Vikings settled in the different places they attacked. Vikings had their own system with 3 tiers: 1. nobles, 2. common people, 3. enslaved people. People worked as woodcarvers, fishermen, and farmers." }
         ] }
     ],
 
@@ -845,7 +960,13 @@ window.Q2 = {
       { term: "Vikings", cat: "People", star: true, def: "Invaders from the North, from Scandinavia." },
       { term: "Scandinavia", cat: "Place", star: true, def: "The present-day countries of Denmark, Norway and Sweden." },
       { term: "700s CE", cat: "Date", def: "Scandinavia’s population grew so much that the farmland could not provide enough food for everyone." },
-      { term: "Long ships / longships", cat: "Term", star: true, def: "Fast-moving Viking ships that reached coastal areas of northwestern Europe and sailed inland along rivers." },
+      { term: "Long ships / longships", cat: "Term", star: true, def: "Long, narrow ships designed for speed. These fast-moving Viking ships reached coastal areas of northwestern Europe and sailed inland along rivers." },
+      { term: "Invaded", cat: "Term", star: true, def: "Entering a place forcefully." },
+      { term: "Raided", cat: "Term", star: true, def: "A quick, surprise attack." },
+      { term: "Trade", cat: "Term", star: true, def: "The buying and selling of goods." },
+      { term: "Treaty", cat: "Term", star: true, def: "A peace agreement." },
+      { term: "Monastery", cat: "Place", star: true, def: "A religious building where monks live and worship." },
+      { term: "Amber", cat: "Term", def: "One of the goods on the Viking trade routes, along with glass, salt, gems, cloth, and weapons." },
       { term: "Skillful shipbuilders", cat: "Concept", def: "A description of the Vikings." },
       { term: "Surprise attacks", cat: "Concept", def: "The Vikings usually attacked at night or early in the morning to take people by surprise." },
       { term: "Territorial expansion", cat: "Term", star: true, def: "The adding of new lands." },
@@ -898,7 +1019,28 @@ window.Q2 = {
       ["Viking Society", "Who were the Viking nobles?", "The descendants of important ancestors in the Viking community", ["Farmers and craftspeople", "People captured in raids", "Merchants from Venice"], "Nobles were the descendants of important ancestors in the Viking community."],
       ["Viking Society", "Who were the Viking common people?", "Farmers and craftspeople", ["Descendants of important ancestors", "People captured in battles", "Law speakers only"], "Common people were farmers and craftspeople."],
       ["Viking Society", "Who were the enslaved persons in Viking society?", "Those who had been captured in battles or raids", ["The descendants of important ancestors", "Farmers who owned land", "Visitors from Constantinople"], "Enslaved persons were those who had been captured in battles or raids."],
-      ["Viking Society", "How could enslaved persons gain their freedom?", "By selling the crafts they produced and buying their freedom", ["By winning a ship race", "By moving to Greenland", "They could never be free"], "They were allowed to sell the crafts they produced and buy their freedom."]
+      ["Viking Society", "How could enslaved persons gain their freedom?", "By selling the crafts they produced and buying their freedom", ["By winning a ship race", "By moving to Greenland", "They could never be free"], "They were allowed to sell the crafts they produced and buy their freedom."],
+      /* From the "New Waves of Invaders" poster */
+      ["Poster: Viking Trade Goods", "Which of these goods were on the Viking trade routes?", "Amber, glass, salt, and gems", ["Coffee, tea, and sugar", "Potatoes and tomatoes", "Paper money and stamps"], "Goods on the trade routes included furs, amber, glass, iron, honey, wax, silver, salt, gems, cloth, weapons, jewellery, fruit, spices, and silk."],
+      ["Poster: Viking Trade Goods", "Which of these was NOT one of the Viking trade goods shown on the poster?", "Coffee", ["Weapons", "Cloth", "Salt"], "The goods shown were furs, amber, glass, iron, honey, wax, silver, salt, gems, cloth, weapons, jewellery, fruit, spices, and silk."],
+      /* Vikings vocabulary homework — Part A: Multiple Choice */
+      ["Vocabulary HW: Multiple Choice", "Which keyword means entering a place forcefully?", "Invaded", ["Trade", "Treaty", "Monastery"], "Invaded: entering a place forcefully."],
+      ["Vocabulary HW: Multiple Choice", "What is a quick, surprise attack called?", "Raided", ["Trade", "Longships", "Treaty"], "Raided: a quick, surprise attack."],
+      ["Vocabulary HW: Multiple Choice", "Which word describes the buying and selling of goods?", "Trade", ["Invaded", "Monastery", "Raided"], "Trade: the buying and selling of goods."],
+      ["Vocabulary HW: Multiple Choice", "A peace agreement is known as a:", "Treaty", ["Longship", "Raid", "Monastery"], "Treaty: a peace agreement."],
+      ["Vocabulary HW: Multiple Choice", "Where do monks live and worship?", "A monastery", ["A longship", "A market", "A treaty"], "Monastery: a religious building where monks live and worship."],
+      ["Vocabulary HW: Multiple Choice", "Which keyword describes long, narrow ships designed for speed?", "Longships", ["Treaties", "Monasteries", "Trade"], "Longships: long, narrow ships designed for speed."],
+      ["Vocabulary HW: Multiple Choice", "Which pair is correctly matched?", "Monastery — a religious building for monks", ["Treaty — buying and selling goods", "Raided — a peace agreement", "Trade — a surprise attack"], "A monastery is a religious building where monks live and worship. Treaty = peace agreement, raided = surprise attack, trade = buying and selling goods."],
+      ["Vocabulary HW: Multiple Choice", "Which word best completes the sentence? “The two sides made a ______ to establish peace.”", "treaty", ["raid", "longship", "monastery"], "A treaty is a peace agreement."],
+      /* Vikings vocabulary homework — Part B: True or False */
+      ["Vocabulary HW: True or False", "Invaded means entering a place forcefully.", "True", ["False"], "True — invaded: entering a place forcefully."],
+      ["Vocabulary HW: True or False", "Raided describes a long and peaceful discussion.", "False", ["True"], "False — raided means a quick, surprise attack."],
+      ["Vocabulary HW: True or False", "Trade involves buying and selling goods.", "True", ["False"], "True — trade: the buying and selling of goods."],
+      ["Vocabulary HW: True or False", "A treaty is a peace agreement.", "True", ["False"], "True — treaty: a peace agreement."],
+      ["Vocabulary HW: True or False", "A monastery is a religious building where monks live and worship.", "True", ["False"], "True — that is the definition of a monastery."],
+      ["Vocabulary HW: True or False", "Longships were long, narrow ships designed for speed.", "True", ["False"], "True — longships: long, narrow ships designed for speed."],
+      ["Vocabulary HW: True or False", "Trade and treaty have exactly the same meaning.", "False", ["True"], "False — trade is the buying and selling of goods; a treaty is a peace agreement."],
+      ["Vocabulary HW: True or False", "Raided means a quick, surprise attack.", "True", ["False"], "True — raided: a quick, surprise attack."]
     ]
   },
 
