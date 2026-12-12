@@ -243,6 +243,7 @@ header.top .logo-slot img{animation:bob 4s ease-in-out infinite}
 .ex-ls label{display:flex;gap:9px;align-items:center;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
 .ex-ls label:has(input:checked){border-color:var(--qc);background:var(--qcl)}
 .ex-ls input{width:18px;height:18px;accent-color:var(--qc);flex:0 0 auto}
+.mk-exam summary{cursor:pointer}
 .ex-f{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:6px}
 .ex-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;flex:1 1 180px}
 .ex-f input{font:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;min-width:0}
@@ -708,6 +709,7 @@ footer b{font:800 13px var(--f-display);letter-spacing:.16em;color:#fff}
   <div class="brand"><b>INTERNATIONAL EDUCATION EGYPT</b><span>Grade 6 Social Studies · Question Bank</span></div>
   <nav>
     <button data-go="home" aria-label="Lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg><span>Lessons</span></button>
+    <button data-go="exams" aria-label="My Tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5.5h3V21H6V5.5h3M9 12h6M9 16h4"/></svg><span>My Tests</span></button>
     <button data-go="report" aria-label="Course Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Course Report</span></button>
     <button data-go="audit" aria-label="Audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Audit</span></button>
     <a href="/auth/logout" aria-label="Log out" title="Log out / تسجيل الخروج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Log out</span></a>
@@ -893,11 +895,11 @@ try { const qq = +localStorage.getItem(KEY + "-quarter"); if (qq >= 1 && qq <= 4
 function go(name, extra = {}) { view = {name, quarter: view.quarter, ...extra}; if (extra.quarter) { try { localStorage.setItem(KEY + "-quarter", extra.quarter); } catch(e) {} } render(); window.scrollTo({top: 0, behavior: "smooth"}); }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 function render() {
-  document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === view.name || (view.name !== "report" && view.name !== "audit" && view.name !== "profile" && b.dataset.go === "home")));
+  document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === view.name || (view.name === "exam" && b.dataset.go === "exams") || (!["exams", "exam"].includes(view.name) && view.name !== "report" && view.name !== "audit" && view.name !== "profile" && b.dataset.go === "home")));
   const app = $("#app");
   TTS.stop(); G.leave(); syncExams();
   S.last = {...view, showIdx: undefined, rep: undefined, y: 0};                    // remembered so the site reopens here
-  if (view.name === "quiz") S.ll = {k: 1, id: view.id}; else if (view.name === "q2") S.ll = {k: 2, l: view.l, sec: view.sec || "info"};
+  if (view.name === "quiz") S.ll = {k: 1, id: view.id}; else if (view.name === "q2") S.ll = {k: 2, l: view.l, sec: view.sec || "info"}; else if (view.name === "exam") S.ll = {k: 3, id: view.id};
   app.classList.remove("page-in"); void app.offsetWidth; app.classList.add("page-in");
   const qn = view.name === "home" ? (view.quarter || 1) : ["q2", "exams", "exam"].includes(view.name) ? 2 : 1;
   document.body.dataset.q = qn;
@@ -1145,7 +1147,7 @@ function q2Dashboard() {
     <p class="mute" style="margin:6px 0 0">Each lesson has an <b>Infographic</b> explanation, <b>Keywords</b> and a <b>Comprehensive Quiz</b>.</p></div>
     <div class="q2-steps">${q2Order.map(id => { const L = QD.lessons[id], st = q2L(id); return `<div class="q2-step ${st.last != null ? "ok" : ""}" title="${esc(L.fullTitle)}"><span>${st.last != null ? "✓" : L.num}</span></div>`; }).join('<i></i>')}</div>
     <div class="small"><b>${done}</b> of ${q2Order.length} lessons completed</div>
-    <button class="btn btn-p" data-exams>🧪 Custom exams${Object.keys(S.exams || {}).length ? ` (${Object.keys(S.exams).length})` : ""}</button></section>`;
+    <button class="btn btn-p" data-exams>🧪 My tests & custom exams${Object.keys(S.exams || {}).length ? ` (${Object.keys(S.exams).length})` : ""}</button></section>`;
   QD.chapters.forEach(ch => {
     h += `<section class="unit"><h3>${esc(ch.title)} · ${esc(ch.subtitle)}</h3><div class="grid g2">`;
     ch.lessons.forEach(id => {
@@ -1179,21 +1181,53 @@ function syncExams() {
       const q = L.quiz[k]; return [`Lesson ${L.num}: ${L.title}`, q[1], q[2], q[3], q[4], l + ":" + k]; }).filter(Boolean);
     QD.lessons[e.id] = {exam: true, num: "Exam", title: e.title, fullTitle: e.title, quiz, infographic: [], keywords: []};
   });
+  if (!S.hist) seedHist();
 }
+/* ---------- TEST HISTORY: every finished test, newest first. res = [[question text, chosen answer]] (Quarter 2), ans = the lesson's answers (Quarter 1) ---------- */
+const HIST_FULL = 60;   // shortcut: only the newest 60 keep their answers (localStorage is about 5 MB), older ones keep the score; move them to IndexedDB if that is not enough
+const testTitle = id => QD.lessons[id] ? QD.lessons[id].fullTitle : (LESSONS.find(l => l.id === id) || {}).title;
+function addHist(h) { S.hist.unshift({t: Date.now(), title: testTitle(h.id), ...h}); S.hist.slice(HIST_FULL).forEach(x => { delete x.res; delete x.ans; }); }
+const addQ1Hist = (id, t) => { const s = stats(id); addHist({id, t: t || Date.now(), n: s.total, ok: s.ok, ans: L(id).answers}); };
+/* first run after this feature was added: tests finished before it are listed too */
+function seedHist() {
+  S.hist = [];
+  LESSONS.forEach(l => { if (stats(l.id).done) addQ1Hist(l.id, S.t); });
+  Object.entries(S.q2 || {}).forEach(([id, st]) => { const L = QD.lessons[id]; if (!L || !st.report) return;
+    addHist({id, t: st.report.t, n: st.report.res.length, ok: st.report.res.filter(([t, c]) => (L.quiz.find(q => q[1] === t) || [])[2] === c).length, res: st.report.res}); });
+  S.hist.sort((a, b) => b.t - a.t);
+}
+/* every test that was started and not finished, in both quarters */
+function openTests() {
+  const q1 = LESSONS.map(l => ({id: l.id, q1: true, title: l.title, done: stats(l.id).ans, n: stats(l.id).total})).filter(x => x.done && x.done < x.n);
+  const q2 = Object.entries(S.q2 || {}).filter(([id, st]) => QD.lessons[id] && st.run && Array.isArray(st.run.qs) && Array.isArray(st.run.res)).map(([id, st]) => ({id, title: testTitle(id), done: st.run.res.length, n: st.run.qs.length, retake: st.run.retake}));
+  return [...q2, ...q1];
+}
+const openTest = (id, rep) => QS[id] ? (rep ? go("review", {id, h: rep}) : go("quiz", {id})) : QD.lessons[id].exam ? go("exam", {id, rep}) : go("q2", {l: id, sec: "quiz", rep});
 function Exams(app) {
   const list = Object.values(S.exams || {}).sort((a, b) => b.t - a.t);
-  app.innerHTML = `<section class="card rise"><div class="small mute">Quarter 2 · Custom exams</div><h2>🧪 Make an exam</h2>
+  const un = openTests(), any = un.length || list.length || S.hist.length;
+  app.innerHTML = `<section class="card rise"><h2>📂 My tests</h2><p class="mute" style="margin:4px 0 0">Every test is saved on this device. If you close one by mistake, open it from here and continue from the same question.</p></section>
+    ${un.length ? `<section class="unit"><h3>Not finished yet (${un.length})</h3><div class="grid g2">${un.map(x => `<article class="card lesson q2card"><h4>${esc(x.title)}</h4>
+        <div class="bar"><i class="p" style="width:${x.done / x.n * 100}%"></i></div><div class="small mute">${x.done} of ${x.n} answered${x.retake ? " · retake of incorrect questions" : ""}</div>
+        <div class="q2go"><button class="pill" data-ot="${esc(x.id)}">▶ Continue</button></div></article>`).join("")}</div></section>` : ""}
+    <details class="card rise mk-exam" style="margin-top:16px" ${any ? "" : "open"}><summary><h2 style="display:inline">🧪 Make a new exam</h2> <span class="small mute">Quarter 2</span></summary>
       <p class="mute" style="margin:4px 0 0">Choose the lessons. Questions are picked at random from them, and the exam is saved on this device with its report.</p>
       <div class="ex-ls">${q2Order.map(id => { const L = QD.lessons[id]; return `<label><input type="checkbox" value="${id}"><span><b>Lesson ${L.num}</b> · ${esc(L.title)} <span class="small mute">(${L.quiz.length})</span></span></label>`; }).join("")}</div>
       <div class="ex-f"><label>Exam name<input id="exT" maxlength="80" placeholder="e.g. Midterm revision"></label>
         <label>Number of questions<input id="exN" type="number" min="1" inputmode="numeric"></label>
         <button class="btn btn-p" id="exGo" disabled>Create exam</button></div>
-      <p class="small mute" id="exInfo" style="margin:8px 0 0">Choose at least one lesson.</p></section>
-    <section class="unit"><h3>Saved exams (${list.length})</h3>${list.length ? `<div class="grid g2">${list.map(e => { const st = q2L(e.id), L = QD.lessons[e.id], wk = wrongKs(e.id).length;
+      <p class="small mute" id="exInfo" style="margin:8px 0 0">Choose at least one lesson.</p></details>
+    <section class="unit"><h3>Exams you made (${list.length})</h3>${list.length ? `<div class="grid g2">${list.map(e => { const st = q2L(e.id), L = QD.lessons[e.id], wk = wrongKs(e.id).length;
       return `<article class="card lesson q2card"><div class="small mute">${L.quiz.length} questions · ${e.lessons.map(l => QD.lessons[l] ? "Lesson " + QD.lessons[l].num : "").filter(Boolean).join(", ")} · ${new Date(e.t).toLocaleDateString()}</div>
         <h4>🧪 ${esc(e.title)}</h4>
         ${st.best != null ? `<div class="bar"><i class="c" style="width:${st.best}%"></i></div><div class="small mute">Best: <b style="color:${accColor(st.best)}">${st.best}%</b> · Last: ${st.last}% · Attempts: ${st.attempts}${wk ? ` · <b style="color:var(--bad)">${wk} still wrong</b>` : ""}</div>` : `<div class="small mute">Not taken yet${st.run ? " · in progress" : ""}</div>`}
-        <div class="q2go"><button class="pill" data-ex="${e.id}">${st.run ? "▶ Continue" : "📝 Open exam"}</button>${st.report ? `<button class="pill" data-rep="${e.id}">📊 Report</button>` : ""}<button class="pill" data-del="${e.id}">🗑 Delete</button></div></article>`; }).join("")}</div>` : `<p class="mute">No exams yet.</p>`}</section>`;
+        <div class="q2go"><button class="pill" data-ex="${e.id}">${st.run ? "▶ Continue" : "📝 Open exam"}</button>${st.report ? `<button class="pill" data-rep="${e.id}">📊 Report</button>` : ""}<button class="pill" data-del="${e.id}">🗑 Delete</button></div></article>`; }).join("")}</div>` : `<p class="mute">No exams yet.</p>`}</section>
+    <section class="unit"><h3>Finished tests (${S.hist.length})</h3>${S.hist.length ? `<div class="grid g2">${S.hist.map((h, i) => { const p = Math.round(h.ok / h.n * 100);
+      return `<article class="card lesson q2card"><div class="small mute">${new Date(h.t).toLocaleString()}${h.retake ? " · retake of incorrect questions" : ""}</div><h4>${esc(h.title)}</h4>
+        <div class="bar"><i class="c" style="width:${p}%"></i></div><div class="small mute">Score: <b style="color:${accColor(p)}">${p}%</b> · ${h.ok} of ${h.n} correct</div>
+        ${(h.res || h.ans) && testTitle(h.id) ? `<div class="q2go"><button class="pill" data-hi="${i}">📊 See answers</button></div>` : ""}</article>`; }).join("")}</div>` : `<p class="mute">No finished tests yet.</p>`}</section>`;
+  app.querySelectorAll("[data-ot]").forEach(b => b.onclick = () => openTest(b.dataset.ot));
+  app.querySelectorAll("[data-hi]").forEach(b => b.onclick = () => { const h = S.hist[b.dataset.hi]; openTest(h.id, h.t); });
   const boxes = [...app.querySelectorAll(".ex-ls input")], n = $("#exN"), info = $("#exInfo"), goBtn = $("#exGo");
   const pool = () => boxes.filter(b => b.checked).flatMap(b => QD.lessons[b.value].quiz.map(q => [b.value, q[1]]));
   const upd = () => { const p = pool().length; n.max = p; if (p && (!+n.value || +n.value > p || !n.dataset.touched)) n.value = p;
@@ -1208,24 +1242,30 @@ function Exams(app) {
   app.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => go("exam", {id: b.dataset.ex}));
   app.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => go("exam", {id: b.dataset.rep, rep: true}));
   app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => confirmBox("Delete this exam?", "The exam and its results will be removed from this device.", () => {
-    const id = b.dataset.del; delete S.exams[id]; delete q2S()[id]; if (QZ && QZ.id === id) QZ = null; save(); go("exams"); }));
+    const id = b.dataset.del; delete S.exams[id]; delete q2S()[id]; S.hist = S.hist.filter(h => h.id !== id); if (QZ && QZ.id === id) QZ = null; save(); go("exams"); }));
 }
 function Exam(app) {
   const id = view.id, e = (S.exams || {})[id]; if (!e) return go("exams");
   app.innerHTML = `<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><div class="small mute">Quarter 2 · Custom exam · ${e.lessons.map(l => QD.lessons[l] ? "Lesson " + QD.lessons[l].num : "").filter(Boolean).join(", ")}</div><h2 style="margin:2px 0 0">🧪 ${esc(e.title)}</h2></div>
-    <button class="btn btn-g" id="exBack">← All exams</button></div><div id="qz" style="margin-top:16px"></div>`;
+    <button class="btn btn-g" id="exBack">← My tests</button></div><div id="qz" style="margin-top:16px"></div>`;
   $("#exBack").onclick = () => go("exams");
-  if (view.rep && q2L(id).report) { view.rep = false; return openReport(id); }
-  if (!QZ || QZ.id !== id || QZ.saved) QZ = loadRun(id);
-  renderQuiz(id);
+  openQuiz(id);
 }
-/* rebuilds the saved report of the last full attempt and shows it on the results screen */
-function openReport(id) {
-  const L = QD.lessons[id], rp = q2L(id).report, qs = [], results = [];
+/* view.rep: true = the last full attempt, a time = that attempt from the history. Otherwise always continue from the saved
+   attempt: the copy in memory still shows a question that was answered before leaving, and answering it twice damages the attempt. */
+function openQuiz(id) {
+  const rep = view.rep, rec = rep === true ? q2L(id).report : rep && S.hist.find(h => h.id === id && h.t === rep && h.res);
+  view.rep = undefined;
+  if (rec) return openReport(id, rec);
+  QZ = loadRun(id); renderQuiz(id);
+}
+/* rebuilds a saved report and shows it on the results screen */
+function openReport(id, rp = q2L(id).report) {
+  const L = QD.lessons[id], qs = [], results = [];
   rp.res.forEach(([t, choice]) => { const k = L.quiz.findIndex(q => q[1] === t); if (k < 0) return; const q = L.quiz[k], Q = {k, topic: q[0], q: q[1], a: q[2], opts: [], e: q[4]};
     qs.push(Q); results.push({ok: choice === q[2], q: Q, choice}); });
   if (!qs.length) { QZ = null; return renderQuiz(id); }
-  QZ = {id, saved: true, report: rp.t, qs, results, i: qs.length, t0: rp.t};
+  QZ = {id, saved: true, retake: !!rp.retake, report: rp.t, qs, results, i: qs.length, t0: rp.t};
   quizResults(id);
 }
 
@@ -1267,14 +1307,20 @@ const optOrder = q => { const src = [q[2], ...q[3]], idx = src.map((x, i) => i);
 const wrongKs = id => (q2L(id).wrong || []).map(t => QD.lessons[id].quiz.findIndex(q => q[1] === t)).filter(k => k >= 0);
 /* ks: question indices for a retake of only the wrong ones; omitted = the full quiz */
 function startQuiz(id, ks) {
-  q2L(id).run = {i: 0, el: 0, res: [], retake: !!ks, qs: shuffle((ks || QD.lessons[id].quiz.map((q, k) => k)).map(k => ({k, o: optOrder(QD.lessons[id].quiz[k])})))};
+  q2L(id).run = {i: 0, el: 0, res: [], retake: !!ks, qs: shuffle((ks || QD.lessons[id].quiz.map((q, k) => k)).map(k => ({k, t: QD.lessons[id].quiz[k][1], o: optOrder(QD.lessons[id].quiz[k])})))};
   save(); QZ = loadRun(id);
 }
 /* rebuilds an unfinished attempt: same question order, same option order, same answers */
 function loadRun(id) {
   const L = QD.lessons[id], st = q2L(id), run = st.run;
   if (!run) return null;
-  const good = Array.isArray(run.qs) && Array.isArray(run.res) && (run.retake ? run.qs.length > 0 && run.qs.length <= L.quiz.length : run.qs.length === L.quiz.length) && run.res.length <= run.qs.length && run.qs.every(x => x && L.quiz[x.k] && Array.isArray(x.o) && x.o.length === 1 + L.quiz[x.k][3].length);
+  // questions are found again by their text, so adding or moving questions never loses an attempt; only a question that no longer exists is dropped
+  let good = Array.isArray(run.qs) && Array.isArray(run.res) && run.res.length <= run.qs.length && (!L.exam || run.retake || run.qs.every(x => x && x.t) || run.qs.length === L.quiz.length);
+  if (good) {
+    const keep = run.qs.map((x, n) => { const k = !x ? -1 : !x.t || (L.quiz[x.k] || [])[1] === x.t ? x.k : L.quiz.findIndex(q => q[1] === x.t), q = L.quiz[k];
+      return q && Array.isArray(x.o) && x.o.length === 1 + q[3].length ? {x: {k, t: q[1], o: x.o}, r: run.res[n]} : null; }).filter(Boolean);
+    run.qs = keep.map(y => y.x); run.res = keep.map(y => y.r).filter(Boolean); good = run.qs.length > 0;
+  }
   if (!good) { delete st.run; save(); return null; }
   const qs = run.qs.map(({k, o}) => { const q = L.quiz[k], src = [q[2], ...q[3]]; return {k, topic: q[0], q: q[1], a: q[2], opts: o.map(x => src[x]), e: q[4], src: q[5]}; });
   const results = run.res.map((r, n) => ({ok: qs[n].opts[r.j] === qs[n].a, q: qs[n], choice: qs[n].opts[r.j]}));
@@ -1311,7 +1357,7 @@ function Q2Lesson(app) {
     app.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { cat = b.dataset.cat; app.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("on", x === b)); f(); });
   }
   if (sec === "info") { decorate(app); G.watchInfo(id, app); }
-  if (sec === "quiz") { if (!QZ || QZ.id !== id || QZ.saved) QZ = loadRun(id); renderQuiz(id); }
+  if (sec === "quiz") openQuiz(id);
 }
 
 function renderQuiz(id) {
@@ -1363,26 +1409,31 @@ function quizResults(id) {
   const L = QD.lessons[id], st = q2L(id), n = QZ.qs.length, ok = QZ.results.filter(r => r.ok).length, pct = Math.round(ok / n * 100);
   const wrong = QZ.results.filter(r => !r.ok);
   if (!QZ.saved) {
+    addHist({id, n, ok, retake: QZ.retake || undefined, res: QZ.results.map(r => [r.q.q, r.choice])});
     // a retake of the wrong questions only updates which ones are still wrong; the lesson score comes from full attempts
     if (!QZ.retake) { st.last = pct; st.lastOk = ok; st.best = Math.max(st.best ?? 0, pct); st.attempts++; G.quizDone(id, pct, n, QZ.t0); }
     if (!QZ.retake) st.report = {t: Date.now(), res: QZ.results.map(r => [r.q.q, r.choice])};   // the report of the last full attempt, reopened from the start screen
     st.wrong = wrong.map(r => r.q.q); QZ.saved = true; delete st.run; save();
   }
+  const begin = ks => { const f = () => { startQuiz(id, ks); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
+    st.run ? confirmBox("Start a new attempt?", "You have an unfinished attempt of this test. Starting again will clear it.", f) : f(); };
   const wl = QZ.report ? wrongKs(id).length : wrong.length;   // an old report offers a retake of what is wrong NOW
   const topics = [...new Set(L.quiz.map(q => q[0]))].map(t => { const r = QZ.results.filter(x => x.q.topic === t); const c = r.filter(x => x.ok).length; return {t, c, n: r.length, p: Math.round(c / r.length * 100)}; }).filter(x => x.n);
   const msg = pct >= 90 ? "Outstanding! You know this lesson in detail. 🌟" : pct >= 75 ? "Great work! Review the few you missed. 👏" : pct >= 50 ? "Good effort — revisit the infographic and keywords, then try again. 💪" : "Keep going! Study the infographic and keywords, then retake the quiz. 📘";
   $("#qz").innerHTML = `<section class="card center">
-      <div class="small mute">${L.exam ? "Exam" : `Lesson ${L.num}`} · ${QZ.retake ? "Retake of incorrect questions" : QZ.report ? `Report · ${new Date(QZ.report).toLocaleString()}` : "Quiz results"}</div><h2 style="margin:4px 0 10px">${esc(L.title)}</h2>
+      <div class="small mute">${L.exam ? "Exam" : `Lesson ${L.num}`} · ${QZ.retake ? "Retake of incorrect questions" : QZ.report ? "Report" : "Quiz results"}${QZ.report ? ` · ${new Date(QZ.report).toLocaleString()}` : ""}</div><h2 style="margin:4px 0 10px">${esc(L.title)}</h2>
       <div>${ring(pct, 150, accColor(pct), "Score")}</div>
       <p style="font-size:18px;font-weight:600">${QZ.retake && !wrong.length ? "All fixed! Every question you missed is now correct. 🌟" : msg}</p>
       ${wl ? `<p class="fb bad" style="max-width:560px;margin:10px auto">You still have <b>${wl}</b> incorrect question${wl > 1 ? "s" : ""}. Retake only ${wl > 1 ? "those" : "that one"} to fix ${wl > 1 ? "them" : "it"}.</p>` : ""}
       <div class="grid g3" style="max-width:560px;margin:14px auto"><div class="stat"><div class="v">${n}</div><div class="l">Questions</div></div><div class="stat ok"><div class="v">${ok}</div><div class="l">Correct</div></div><div class="stat bad"><div class="v">${n - ok}</div><div class="l">Incorrect</div></div></div>
-      <div class="actions" style="justify-content:center">${wl ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wl} incorrect</button>` : ""}<button class="btn ${wl ? "btn-g" : "btn-p"}" id="qzagain">↻ Retake full ${L.exam ? "exam" : "quiz"}</button>${L.exam ? "" : `<button class="btn btn-g" data-sec="info">🖼️ Infographic</button><button class="btn btn-g" data-sec="keys">🔑 Keywords</button>`}</div></section>
+      <div class="actions" style="justify-content:center">${st.run ? `<button class="btn btn-p" id="qzcont">▶ Continue unfinished attempt</button>` : ""}${wl ? `<button class="btn btn-p" id="qzwrong">↻ Retake the ${wl} incorrect</button>` : ""}<button class="btn ${wl ? "btn-g" : "btn-p"}" id="qzagain">↻ Retake full ${L.exam ? "exam" : "quiz"}</button>${L.exam ? "" : `<button class="btn btn-g" data-sec="info">🖼️ Infographic</button><button class="btn btn-g" data-sec="keys">🔑 Keywords</button>`}<button class="btn btn-g" id="qzmine">📂 My tests</button></div></section>
     <section class="card" style="margin-top:16px"><h2>Performance by ${L.exam ? "lesson" : "topic"}</h2><div class="lbars">${topics.map(x => `<div class="r"><span>${esc(x.t)}</span><div class="bar"><i class="c" style="width:${x.p}%"></i><i class="w" style="width:${100 - x.p}%"></i></div><b style="text-align:right;color:${accColor(x.p)}">${x.c}/${x.n}</b></div>`).join("")}</div></section>
     ${wrong.length ? `<section class="card" style="margin-top:16px"><h2>Review your incorrect answers (${wrong.length})</h2>${wrong.map(r => `<div class="rev bad card rd" data-read style="margin-top:10px">${ttsBtn({mini: true, label: "Read this question and explanation aloud"})}<div class="chip type">${esc(r.q.topic)}</div><div class="qtext" dir="auto">${esc(r.q.q)}</div><div class="kv"><b>Your answer:</b> ${esc(r.choice)}</div><div class="kv"><b>Correct answer:</b> <span style="color:var(--ok);font-weight:700">${esc(r.q.a)}</span></div><div class="kv mute">${esc(r.q.e)}</div></div>`).join("")}</section>` : ""}`;
   if (pct >= 50) setTimeout(() => celebrate($("#qz .ring")), 300);
-  $("#qzagain").onclick = () => { startQuiz(id); renderQuiz(id); };
-  if (wl) $("#qzwrong").onclick = () => { startQuiz(id, wrongKs(id)); renderQuiz(id); window.scrollTo({top: $("#qz").offsetTop - 90, behavior: "smooth"}); };
+  $("#qzagain").onclick = () => begin();
+  $("#qzmine").onclick = () => go("exams");
+  if (st.run) $("#qzcont").onclick = () => { QZ = loadRun(id); renderQuiz(id); };
+  if (wl) $("#qzwrong").onclick = () => begin(wrongKs(id));
   $("#qz").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => go("q2", {l: id, sec: b.dataset.sec}));
   animateIn($("#qz"));
 }
@@ -1639,6 +1690,7 @@ addEventListener("scroll", () => { clearTimeout(scrollT); scrollT = setTimeout((
 function resumeGo() {
   const ll = S.ll;
   if (ll && ll.k === 2 && QD.lessons[ll.l]) return go("q2", {l: ll.l, sec: ll.sec});
+  if (ll && ll.k === 3 && (S.exams || {})[ll.id]) return go("exam", {id: ll.id});
   if (ll && ll.k === 1 && QS[ll.id] && !stats(ll.id).done) return go("quiz", {id: ll.id});
   const nx = LESSONS.find(l => !stats(l.id).done), n2 = q2Order.find(id => !q2stats(id).done);
   nx ? go("quiz", {id: nx.id}) : n2 ? go("q2", {l: n2, sec: "info"}) : go("report");
@@ -1650,7 +1702,7 @@ function welcomeBack(prevT) {
   const mins = Math.max(0, Math.round((Date.now() - prevT) / 60000));
   const ago = mins < 1 ? "Just now" : mins < 60 ? `${mins} minute${mins === 1 ? "" : "s"} ago` : mins < 1440 ? `${Math.round(mins / 60)} hour${Math.round(mins / 60) === 1 ? "" : "s"} ago` : new Date(prevT).toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"});
   const SEC = {info: "Infographic", keys: "Keywords", quiz: "Quiz"};
-  const last = ll && ll.k === 2 && QD.lessons[ll.l] ? `Quarter 2 · ${QD.lessons[ll.l].title} · ${SEC[ll.sec] || "Infographic"}` : ll && ll.k === 1 && QS[ll.id] ? `${LESSONS.find(l => l.id === ll.id).title} · question ${Math.min(stats(ll.id).ans + 1, stats(ll.id).total)} of ${stats(ll.id).total}` : "Lessons menu";
+  const last = ll && ll.k === 2 && QD.lessons[ll.l] ? `Quarter 2 · ${QD.lessons[ll.l].title} · ${SEC[ll.sec] || "Infographic"}` : ll && ll.k === 3 && (S.exams || {})[ll.id] ? `Exam · ${S.exams[ll.id].title}` : ll && ll.k === 1 && QS[ll.id] ? `${LESSONS.find(l => l.id === ll.id).title} · question ${Math.min(stats(ll.id).ans + 1, stats(ll.id).total)} of ${stats(ll.id).total}` : "Lessons menu";
   const m = document.createElement("div"); m.className = "modal"; m.id = "wb"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "wbT");
   m.innerHTML = `<div class="card wb"><div class="logo-slot light" data-logo></div><h2 id="wbT">Welcome back! 👋</h2><p>You're doing great! Let's continue where you left off.</p>
     <dl class="wb-list"><div><dt>Last lesson</dt><dd>${esc(last)}</dd></div><div><dt>Last saved</dt><dd>${ago}</dd></div>
@@ -1660,7 +1712,7 @@ function welcomeBack(prevT) {
   const close = () => { m.remove(); document.removeEventListener("keydown", esc2); }, esc2 = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc2);
   m.onclick = e => { if (e.target === m) close(); };
-  $("#wbGo").onclick = () => { close(); if (!["quiz", "q2", "done", "review"].includes(view.name)) resumeGo(); };
+  $("#wbGo").onclick = () => { close(); if (!["quiz", "q2", "done", "review", "exam"].includes(view.name)) resumeGo(); };
   $("#wbHome").onclick = () => { close(); go("home"); };
   $("#wbGo").focus();
 }
@@ -1780,7 +1832,7 @@ function Quiz(app) {
   submit.onclick = () => {
     const v = validate(q, resp); if (v) { $("#err").textContent = v; return; }
     const g = grade(q, resp);
-    st.answers[q.id] = {r: resp, ok: g.ok, per: g.per, hit: g.hit}; delete st.draft; save();
+    st.answers[q.id] = {r: resp, ok: g.ok, per: g.per, hit: g.hit}; delete st.draft; if (stats(id).done) addQ1Hist(id); save();
     TTS.stop(); showFeedback(q, resp, g); G.cheer($("#fb .fb"), g.ok, G.answer("q1:" + q.id, g.ok));
     submit.hidden = true; next.hidden = false; $("#lock").textContent = "";
     area.querySelectorAll("button,input,textarea").forEach(x => x.disabled = true);
@@ -1883,10 +1935,10 @@ function Done(app) {
 
 /* ---------- REVIEW ---------- */
 function Review(app) {
-  const id = view.id, lesson = LESSONS.find(l => l.id === id), a = L(id).answers;
+  const id = view.id, lesson = LESSONS.find(l => l.id === id), old = view.h && S.hist.find(h => h.id === id && h.t === view.h && h.ans), a = old ? old.ans : L(id).answers;
   const list = QS[id].map((q, i) => ({q, i, r: a[q.id]})).filter(x => x.r && (!view.only || !x.r.ok));
   app.innerHTML = `<div class="qhead"><div class="logo-slot light" data-logo></div><div style="flex:1;min-width:0"><div class="small mute">${view.only ? "Incorrect answers" : "All questions"}</div><h2>Review · ${esc(lesson.title)}</h2></div>
-    <button class="btn btn-g" data-a="back">← Results</button></div>
+    <button class="btn btn-g" data-a="back">← ${old ? "My tests" : "Results"}</button></div>
     ${list.length ? `<div class="listen-strip"><span>🎧 <b>Prefer to listen?</b> Each question has its own Listen button.</span>${ttsBtn({all: "#app article.rev", text: "Read entire page", label: "Read every question on this page aloud"})}</div>` : ""}
     ${list.map(({q, i, r}) => {
       const g = {ok: r.ok, per: r.per, hit: r.hit, n: (r.hit || []).filter(Boolean).length};
@@ -1895,7 +1947,7 @@ function Review(app) {
         <div class="kv"><b>Your answer:</b> <span dir="auto">${esc(yourAnswerText(q, r.r))}</span></div>
         ${feedbackHTML(q, r.r, g)}<div class="chips" style="margin-top:10px">${srcChips(q)}</div></article>`;
     }).join("") || '<div class="card">Nothing to review.</div>'}`;
-  app.querySelector('[data-a="back"]').onclick = () => go("done", {id});
+  app.querySelector('[data-a="back"]').onclick = () => old ? go("exams") : go("done", {id});
 }
 
 /* ---------- COURSE REPORT ---------- */
